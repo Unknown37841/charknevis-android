@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle paper sheet -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.96"
+        android:pathData="M31,26 L71,26 C74.3,26 77,28.7 77,32 L77,76 C77,79.3 74.3,82 71,82 L31,82 C27.7,82 25,79.3 25,76 L25,32 C25,28.7 27.7,26 31,26 Z" />
+
+    <!-- Dot grid accents on paper -->
+    <path
+        android:fillColor="#94A3B8"
+        android:fillAlpha="0.5"
+        android:pathData="M34,36 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0
+                          M45,36 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0
+                          M56,36 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0
+                          M34,47 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0
+                          M45,47 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0
+                          M34,58 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+
+    <!-- Flowing handwritten curve -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2563EB"
+        android:strokeWidth="3.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M33,69 C40,62 45,73 53,66 C58,61 62,62 66,64" />
+
+    <!-- Stylized Pen / Stylus -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M79.5,24.5 L83.5,28.5 C84.8,29.8 84.8,31.9 83.5,33.2 L61.5,55.2 L53.5,57.2 L55.5,49.2 L77.5,27.2 C78.1,26.6 78.8,25.2 79.5,24.5 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M73.5,31.2 L76.8,34.5 L61.2,50.1 L57.9,46.8 Z" />
+</vector>
