@@ -4,6 +4,9 @@ build/
 local.properties
 *.apk
 *.aab
+*.jks
+*.keystore
+keystore.properties
 .idea/
 *.iml
 charknevis-android.zip
