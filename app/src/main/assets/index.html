@@ -7,95 +7,166 @@
 <script id="embedded-doc" type="application/json">null</script>
 <style>
 :root{
-  --paper:#f4f6fa;
-  --dot:#b9c5d8;
-  --grid:#e2e8f2;
-  --panel:rgba(255,255,255,0.9);
+  --paper:#f4f6fb;
+  --dot:#b6c3d7;
+  --grid:#dfe6f2;
+  --panel:rgba(255,255,255,0.88);
   --panel-solid:#ffffff;
-  --ink:#18202c;
+  --surface:#eef2f8;
+  --ink:#17202e;
   --muted:#64748b;
-  --line:rgba(148,163,184,0.28);
+  --line:rgba(100,116,139,0.22);
   --accent:#2563eb;
   --accent-soft:rgba(37,99,235,0.12);
   --on:#ffffff;
   --danger:#dc2626;
+  --danger-soft:rgba(220,38,38,0.11);
   --ok:#059669;
-  --shadow:0 10px 30px -6px rgba(15,23,42,0.14),0 2px 8px -2px rgba(15,23,42,0.06);
+  --shadow:0 12px 34px -8px rgba(15,23,42,0.16),0 2px 10px -2px rgba(15,23,42,0.06);
+  --shadow-sm:0 4px 14px -4px rgba(15,23,42,0.12);
   --font:Vazirmatn,Tahoma,system-ui,-apple-system,sans-serif;
   color-scheme:light;
 }
+:root[data-theme="sepia"]{
+  --paper:#f6efe1;
+  --dot:#c7baa2;
+  --grid:#e5dac5;
+  --panel:rgba(252,247,237,0.92);
+  --panel-solid:#fcf7ed;
+  --surface:#ede3cf;
+  --ink:#2f2419;
+  --muted:#7c6a55;
+  --line:rgba(124,106,85,0.24);
+  --accent:#b45309;
+  --accent-soft:rgba(180,83,9,0.13);
+  --on:#fffaf2;
+  --danger:#b91c1c;
+  --danger-soft:rgba(185,28,28,0.11);
+  --ok:#15803d;
+  --shadow:0 12px 34px -8px rgba(64,45,20,0.16),0 2px 10px -2px rgba(64,45,20,0.08);
+  color-scheme:light;
+}
 :root[data-theme="dark"]{
-  --paper:#0f141c;
-  --dot:#2f3a4c;
-  --grid:#1b2330;
-  --panel:rgba(22,29,40,0.9);
-  --panel-solid:#18202c;
-  --ink:#eef2f7;
+  --paper:#0f141d;
+  --dot:#303d52;
+  --grid:#1c2534;
+  --panel:rgba(21,28,39,0.88);
+  --panel-solid:#18202d;
+  --surface:#101722;
+  --ink:#edf2f7;
   --muted:#94a3b8;
-  --line:rgba(148,163,184,0.18);
+  --line:rgba(148,163,184,0.19);
   --accent:#60a5fa;
-  --accent-soft:rgba(96,165,250,0.16);
+  --accent-soft:rgba(96,165,250,0.17);
   --on:#0b1220;
   --danger:#f87171;
+  --danger-soft:rgba(248,113,113,0.14);
   --ok:#34d399;
-  --shadow:0 12px 34px -6px rgba(0,0,0,0.55),0 2px 10px -2px rgba(0,0,0,0.35);
+  --shadow:0 14px 36px -8px rgba(0,0,0,0.6),0 2px 10px -2px rgba(0,0,0,0.38);
+  --shadow-sm:0 4px 16px -4px rgba(0,0,0,0.45);
   color-scheme:dark;
 }
+:root[data-theme="oled"]{
+  --paper:#000000;
+  --dot:#2b313d;
+  --grid:#141820;
+  --panel:rgba(14,17,23,0.92);
+  --panel-solid:#0e1117;
+  --surface:#07090d;
+  --ink:#f4f7fb;
+  --muted:#8d99ae;
+  --line:rgba(148,163,184,0.2);
+  --accent:#38bdf8;
+  --accent-soft:rgba(56,189,248,0.17);
+  --on:#04111a;
+  --danger:#fb7185;
+  --danger-soft:rgba(251,113,133,0.15);
+  --ok:#34d399;
+  --shadow:0 14px 40px -8px rgba(0,0,0,0.8),0 0 0 1px rgba(255,255,255,0.04);
+  --shadow-sm:0 4px 16px -4px rgba(0,0,0,0.7);
+  color-scheme:dark;
+}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--font);transition:background .25s ease,color .25s ease}
+html,body{
+  height:100%;margin:0;overflow:hidden;
+  background:var(--paper);color:var(--ink);font-family:var(--font);
+  transition:background .22s ease,color .22s ease;
+}
 [hidden]{display:none!important}
 #app{position:relative;height:100%;width:100%;overflow:hidden;user-select:none}
-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;direction:ltr}
+canvas#c{
+  position:absolute;inset:0;width:100%;height:100%;
+  touch-action:none;cursor:crosshair;direction:ltr;display:block;
+}
 
 .glass{
   background:var(--panel);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(18px) saturate(135%);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
   border:1px solid var(--line);
   box-shadow:var(--shadow);
 }
 
-/* Top Bar */
+/* Safe area aware chrome */
 #top{
-  position:absolute;top:10px;left:10px;right:10px;
+  position:absolute;
+  top:max(10px,env(safe-area-inset-top));
+  left:max(10px,env(safe-area-inset-left));
+  right:max(10px,env(safe-area-inset-right));
   display:flex;align-items:flex-start;gap:6px;justify-content:space-between;
   pointer-events:none;z-index:20;
+  transition:opacity .2s ease,transform .2s ease;
 }
 #top > *{pointer-events:auto}
+#app.zen #top,#app.zen #subTop,#app.zen #dockWrap{
+  opacity:0;pointer-events:none;transform:translateY(-10px);
+}
+#app.zen #dockWrap{transform:translate(-50%,14px)}
+
+#zenExit{
+  position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));
+  z-index:30;border-radius:999px;padding:0 12px;height:36px;font-size:12px;font-weight:700;
+}
 
 .pill-group{
   display:flex;align-items:center;gap:2px;
   border-radius:16px;padding:4px;flex-shrink:0;
 }
 
+/* Calculator */
 #calcWrap{
   flex:1;max-width:420px;min-width:0;display:flex;flex-direction:column;gap:6px;
 }
 #calc{
   display:flex;align-items:center;gap:4px;
-  border-radius:16px;padding:4px 6px;width:100%;
+  border-radius:16px;padding:4px 5px;width:100%;
 }
 #expr{
   flex:1;min-width:0;direction:ltr;text-align:left;
   font:500 14px ui-monospace,SFMono-Regular,Menlo,monospace;
-  background:var(--paper);color:var(--ink);
+  background:var(--surface);color:var(--ink);
   border:1px solid var(--line);border-radius:11px;
-  height:36px;padding:0 9px;outline:none;transition:border-color .15s;
+  height:34px;padding:0 9px;outline:none;transition:border-color .15s,background .15s;
 }
-#expr:focus{border-color:var(--accent)}
-#expr::placeholder{color:var(--muted);opacity:.7}
+#expr:focus{border-color:var(--accent);background:var(--paper)}
+#expr::placeholder{color:var(--muted);opacity:.72;font-family:var(--font);font-size:12.5px}
 #res{
   direction:ltr;font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;
-  color:var(--accent);max-width:34%;overflow-x:auto;white-space:nowrap;padding:0 3px;
+  color:var(--accent);max-width:34%;overflow-x:auto;white-space:nowrap;
+  padding:4px 6px;border-radius:8px;cursor:pointer;scrollbar-width:none;
 }
+#res:hover:not(:empty){background:var(--accent-soft)}
 #mathPad{
   display:flex;gap:4px;flex-wrap:wrap;justify-content:center;
   border-radius:14px;padding:5px;direction:ltr;
+  animation:popIn .15s ease-out;
 }
 #mathPad button{
-  min-width:32px;height:30px;font:600 13px ui-monospace,monospace;
-  border-radius:9px;background:var(--paper);border:1px solid var(--line);
+  min-width:31px;height:29px;padding:0 6px;font:600 13px ui-monospace,monospace;
+  border-radius:9px;background:var(--surface);border:1px solid var(--line);
 }
+#mathPad button.mp-act{color:var(--danger)}
 
 /* Buttons */
 button{
@@ -103,155 +174,274 @@ button{
   background:transparent;border:1px solid transparent;
   border-radius:12px;min-width:34px;height:34px;padding:0 8px;
   cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  white-space:nowrap;transition:transform .1s ease,background .15s ease,border-color .15s ease,color .15s ease;
+  white-space:nowrap;
+  transition:transform .1s ease,background .15s ease,border-color .15s ease,color .15s ease,opacity .15s ease;
 }
-button:active{transform:scale(0.93)}
-button:hover{background:var(--accent-soft)}
-button[aria-pressed="true"]{background:var(--accent);color:var(--on);box-shadow:0 3px 10px -2px var(--accent-soft)}
-button.icon-btn{width:34px;padding:0}
+button:active:not(:disabled){transform:scale(0.92)}
+button:hover:not(:disabled){background:var(--accent-soft)}
+button:disabled{opacity:.32;cursor:default}
+button[aria-pressed="true"]{background:var(--accent);color:var(--on);box-shadow:0 3px 12px -2px var(--accent-soft)}
+button.icon-btn{width:34px;min-width:34px;padding:0}
 button.danger{color:var(--danger)}
-button.danger:hover{background:rgba(220,38,38,0.12)}
+button.danger:hover:not(:disabled){background:var(--danger-soft)}
 button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 
-/* Second Row: Doc Pill & Sheets */
+/* Sub-Top Bar */
 #subTop{
-  position:absolute;top:58px;left:10px;right:10px;
+  position:absolute;
+  top:calc(max(10px,env(safe-area-inset-top)) + 48px);
+  left:max(10px,env(safe-area-inset-left));
+  right:max(10px,env(safe-area-inset-right));
   display:flex;align-items:center;gap:6px;justify-content:space-between;
   pointer-events:none;z-index:15;
+  transition:opacity .2s ease,transform .2s ease;
 }
 #subTop > *{pointer-events:auto}
 
 #docPill{
   border-radius:14px;padding:3px 10px;height:34px;
-  display:flex;align-items:center;gap:7px;max-width:52%;cursor:pointer;
+  display:flex;align-items:center;gap:6px;max-width:48%;cursor:pointer;
 }
 #docTitle{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#saveDot{width:7px;height:7px;border-radius:50%;background:var(--ok);flex-shrink:0}
+#saveDot{width:7px;height:7px;border-radius:50%;background:var(--ok);flex-shrink:0;transition:opacity .2s}
 
 #sheetsBar{
   display:flex;align-items:center;gap:3px;
-  border-radius:14px;padding:3px;max-width:46%;overflow-x:auto;scrollbar-width:none;
+  border-radius:14px;padding:3px;max-width:50%;overflow-x:auto;scrollbar-width:none;
 }
 #sheetsBar::-webkit-scrollbar{display:none}
-.sheet-tab{height:28px;min-width:auto;padding:0 9px;border-radius:10px;font-size:11px}
+.sheet-tab{height:28px;min-width:auto;padding:0 9px;border-radius:10px;font-size:11px;gap:4px}
 .sheet-tab.active{background:var(--accent);color:var(--on)}
 .sheet-add{width:28px;min-width:28px;height:28px;padding:0;border-radius:10px}
 
 /* Bottom Dock */
 #dockWrap{
-  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  position:absolute;
+  bottom:max(12px,env(safe-area-inset-bottom));
+  left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;gap:8px;
-  max-width:calc(100% - 18px);z-index:20;
+  width:max-content;max-width:calc(100vw - 14px);z-index:20;
+  transition:opacity .2s ease,transform .2s ease;
 }
 #tools{
-  display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:center;
-  border-radius:20px;padding:5px 6px;
+  display:flex;align-items:center;gap:2px;flex-wrap:nowrap;
+  overflow-x:auto;scrollbar-width:none;
+  border-radius:20px;padding:5px 6px;max-width:100%;
 }
-.sep{width:1px;height:22px;background:var(--line);margin:0 2px}
+#tools::-webkit-scrollbar{display:none}
+.sep{width:1px;height:20px;background:var(--line);margin:0 2px;flex-shrink:0}
+
+@media (max-width:400px){
+  #tools button.icon-btn{width:31px;min-width:31px;height:32px}
+  #tools button svg{width:16px;height:16px}
+  .sep{margin:0 1px}
+}
 
 .color-dot{
-  width:19px;height:19px;border-radius:50%;
+  width:20px;height:20px;border-radius:50%;
   border:2px solid var(--panel-solid);box-shadow:0 0 0 1.5px var(--line);
+  transition:background .15s;
 }
 .sw{
-  width:27px;min-width:27px;height:27px;border-radius:50%;padding:0;
-  border:2.5px solid var(--panel-solid);box-shadow:0 0 0 1px var(--line);
+  width:26px;min-width:26px;height:26px;border-radius:50%;padding:0;
+  border:2px solid var(--panel-solid);box-shadow:0 0 0 1px var(--line);
+  position:relative;flex-shrink:0;
 }
-.sw[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--accent);transform:scale(1.12)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--accent);transform:scale(1.13)}
+.sw-add{
+  width:26px;min-width:26px;height:26px;border-radius:50%;padding:0;
+  background:var(--surface);border:1.5px dashed var(--muted);color:var(--ink);flex-shrink:0;
+}
+.sw-add[aria-pressed="true"]{border-style:solid;border-color:var(--accent);background:var(--accent);color:var(--on)}
 
 /* Popovers */
 .popover{
-  border-radius:18px;padding:10px 12px;
-  display:flex;flex-direction:column;gap:9px;
-  min-width:230px;max-width:calc(100vw - 24px);
-  animation:popIn .16s ease-out;
+  border-radius:20px;padding:11px 12px;
+  display:flex;flex-direction:column;gap:10px;
+  width:min(330px,calc(100vw - 20px));
+  max-height:62vh;overflow-y:auto;scrollbar-width:thin;
+  animation:popIn .16s cubic-bezier(.16,1,.3,1);
 }
 @keyframes popIn{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
 .pop-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.pop-label{font-size:12px;font-weight:600;color:var(--muted)}
+.pop-col{display:flex;flex-direction:column;gap:6px}
+.pop-label{font-size:11.5px;font-weight:700;color:var(--muted)}
 .size-dot{border-radius:50%;background:currentColor;display:inline-block}
+.swatch-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 
-#moreMenu{position:absolute;top:56px;left:10px;z-index:25;min-width:220px}
+/* Custom Color Studio */
+#customColorPanel{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:15px;padding:10px;display:flex;flex-direction:column;gap:8px;
+}
+.cc-top{display:flex;align-items:center;gap:8px}
+.cc-preview-wrap{position:relative;width:38px;height:38px;flex-shrink:0}
+#ccPreview{
+  width:38px;height:38px;border-radius:12px;
+  border:2px solid var(--panel-solid);box-shadow:0 0 0 1px var(--line);
+  cursor:pointer;display:block;
+}
+#ccNative{
+  position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0;
+}
+#ccHex{
+  flex:1;min-width:0;direction:ltr;text-align:center;
+  font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;
+  height:36px;border-radius:10px;background:var(--paper);
+  border:1px solid var(--line);color:var(--ink);outline:none;text-transform:uppercase;
+}
+#ccHex:focus{border-color:var(--accent)}
+.hsl-row{display:flex;align-items:center;gap:8px}
+.hsl-row span{font-size:10.5px;font-weight:700;color:var(--muted);width:36px;flex-shrink:0}
+.hsl-slider{
+  -webkit-appearance:none;appearance:none;flex:1;height:10px;border-radius:999px;
+  outline:none;cursor:pointer;margin:0;border:1px solid var(--line);
+}
+.hsl-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;
+  background:#fff;border:2px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,0.35);
+}
+.cc-actions{display:flex;gap:6px;justify-content:flex-end}
+.cc-saved-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tiny-btn{height:24px;min-width:auto;padding:0 7px;font-size:10.5px;border-radius:8px}
+
+/* Shape & Paper chips */
+.chip-row{display:flex;gap:4px;flex-wrap:wrap}
+.chip{
+  height:30px;min-width:auto;padding:0 8px;border-radius:10px;
+  font-size:11.5px;background:var(--surface);border:1px solid var(--line);
+}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:transparent}
+
+#moreMenu{
+  position:absolute;
+  top:calc(max(10px,env(safe-area-inset-top)) + 48px);
+  left:max(10px,env(safe-area-inset-left));
+  z-index:25;width:min(260px,calc(100vw - 20px));
+}
+#sheetMenu{
+  position:absolute;
+  top:calc(max(10px,env(safe-area-inset-top)) + 88px);
+  left:max(10px,env(safe-area-inset-left));
+  z-index:26;width:210px;
+}
 .menu-item{width:100%;justify-content:flex-start;height:36px;padding:0 10px;border-radius:11px;font-size:12.5px}
+.menu-meta{font-size:11px;color:var(--muted);padding:2px 6px;display:flex;justify-content:space-between}
+
+/* Theme Swatches inside Menu */
+.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%}
+.theme-opt{
+  flex-direction:column;height:46px;padding:4px 2px;border-radius:11px;gap:3px;
+  border:1px solid var(--line);background:var(--surface);font-size:10.5px;
+}
+.theme-opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.theme-swatch{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line)}
 
 /* Modals */
 .modal-back{
-  position:absolute;inset:0;background:rgba(10,15,25,0.48);
-  backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;
+  position:absolute;inset:0;background:rgba(10,15,25,0.5);
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  display:flex;align-items:center;justify-content:center;
   z-index:40;padding:14px;
 }
 .modal-card{
-  width:min(420px,100%);max-height:85vh;border-radius:22px;padding:16px;
-  display:flex;flex-direction:column;gap:12px;overflow:hidden;
-  animation:popIn .18s ease-out;
+  width:min(430px,100%);max-height:86vh;border-radius:22px;padding:16px;
+  display:flex;flex-direction:column;gap:12px;overflow-y:auto;
+  animation:popIn .18s cubic-bezier(.16,1,.3,1);
 }
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .modal-title{font-weight:800;font-size:15px}
 .inp{
-  width:100%;background:var(--paper);color:var(--ink);
+  width:100%;background:var(--surface);color:var(--ink);
   border:1px solid var(--line);border-radius:12px;
-  padding:9px 11px;font:14px var(--font);outline:none;
+  padding:9px 11px;font:14px var(--font);outline:none;transition:border-color .15s;
 }
-.inp:focus{border-color:var(--accent)}
-#textInput{min-height:95px;resize:vertical;line-height:1.6}
+.inp:focus{border-color:var(--accent);background:var(--paper)}
+#textInput{min-height:96px;resize:vertical;line-height:1.65}
 .modal-actions{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
 .btn-primary{background:var(--accent);color:var(--on);padding:0 14px}
-.btn-primary:hover{background:var(--accent);opacity:.92}
+.btn-primary:hover:not(:disabled){background:var(--accent);opacity:.92}
 .btn-soft{background:var(--accent-soft);color:var(--accent);padding:0 12px}
+.btn-danger{background:var(--danger);color:#fff;padding:0 14px}
+.btn-danger:hover:not(:disabled){background:var(--danger);opacity:.92}
 
-/* Docs Library List */
-#docsList{display:flex;flex-direction:column;gap:7px;overflow-y:auto;max-height:46vh;padding-left:2px}
+/* Docs Library List with Thumbnails */
+#docsList{display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:48vh;padding-left:2px}
 .doc-item{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:9px 11px;border-radius:14px;background:var(--paper);
-  border:1px solid var(--line);cursor:pointer;transition:border-color .15s;
+  display:flex;align-items:center;gap:10px;
+  padding:8px;border-radius:15px;background:var(--surface);
+  border:1px solid var(--line);cursor:pointer;transition:border-color .15s,background .15s;
 }
 .doc-item.active{border-color:var(--accent);background:var(--accent-soft)}
+.doc-thumb{
+  width:56px;height:44px;border-radius:10px;background:var(--paper);
+  border:1px solid var(--line);flex-shrink:0;display:block;
+}
 .doc-meta{min-width:0;flex:1}
 .doc-name{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.doc-sub{font-size:11px;color:var(--muted);margin-top:2px}
-.doc-btns{display:flex;gap:2px;flex-shrink:0}
+.doc-sub{font-size:10.5px;color:var(--muted);margin-top:3px}
+.doc-btns{display:flex;gap:1px;flex-shrink:0}
 
 /* Export Cards */
 .export-grid{display:flex;flex-direction:column;gap:8px}
+.export-row{display:flex;gap:6px;align-items:stretch}
 .export-card{
-  width:100%;height:auto;padding:11px 12px;border-radius:15px;
-  background:var(--paper);border:1px solid var(--line);
-  justify-content:flex-start;text-align:right;gap:11px;
+  flex:1;min-width:0;height:auto;padding:10px 11px;border-radius:15px;
+  background:var(--surface);border:1px solid var(--line);
+  justify-content:flex-start;text-align:right;gap:10px;
 }
 .export-card:hover{border-color:var(--accent)}
+.export-share{
+  width:46px;min-width:46px;height:auto;padding:0;border-radius:15px;
+  background:var(--surface);border:1px solid var(--line);color:var(--accent);
+}
+.export-share:hover{border-color:var(--accent);background:var(--accent-soft)}
 .export-ico{
   width:36px;height:36px;border-radius:11px;background:var(--accent-soft);
   color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;
 }
-.export-txt{display:flex;flex-direction:column;gap:2px;white-space:normal}
-.export-txt b{font-size:13px;font-weight:700}
-.export-txt span{font-size:11px;color:var(--muted);font-weight:400}
+.export-txt{display:flex;flex-direction:column;gap:2px;white-space:normal;min-width:0}
+.export-txt b{font-size:12.5px;font-weight:700}
+.export-txt span{font-size:10.5px;color:var(--muted);font-weight:400;line-height:1.4}
+.seg-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 
 /* Hint & Toast */
 #hint{
   position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);
   text-align:center;color:var(--muted);pointer-events:none;
-  padding:14px 20px;border-radius:18px;font-size:14px;line-height:1.8;max-width:300px;
+  padding:16px 22px;border-radius:20px;font-size:13.5px;line-height:1.9;max-width:290px;
+  border:1px dashed var(--line);background:rgba(128,128,128,0.03);
 }
+#hint strong{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px}
 #toast{
-  position:absolute;top:100px;left:50%;transform:translateX(-50%);
-  padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;
-  z-index:50;pointer-events:none;white-space:nowrap;animation:popIn .16s ease-out;
+  position:absolute;
+  top:calc(max(10px,env(safe-area-inset-top)) + 92px);
+  left:50%;transform:translateX(-50%);
+  padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;
+  z-index:60;pointer-events:none;white-space:nowrap;max-width:calc(100vw - 24px);
+  overflow:hidden;text-overflow:ellipsis;
+  animation:popIn .16s ease-out;
 }
-#zoomBadge{font-size:11.5px;min-width:44px;padding:0 6px}
+#zoomBadge{font-size:11.5px;min-width:46px;padding:0 6px}
+#importBackupInp{display:none}
 </style>
 </head>
 <body>
 <div id="app">
   <canvas id="c" aria-label="کاغذ چرک‌نویس"></canvas>
 
-  <!-- Top Controls -->
+  <!-- Zen Exit Button -->
+  <button type="button" class="glass" id="zenExit" hidden>
+    <svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/></svg>
+    <span>نمایش ابزارها</span>
+  </button>
+
+  <!-- Top Bar -->
   <div id="top">
     <div id="calcWrap">
       <form class="glass" id="calc">
-        <input id="expr" autocomplete="off" inputmode="text" placeholder="حساب کن: 12*(3+4)" aria-label="عبارت محاسباتی">
-        <output id="res" aria-live="polite"></output>
+        <input id="expr" autocomplete="off" inputmode="text" placeholder="ماشین‌حساب: 12*(3+4)" aria-label="عبارت محاسباتی">
+        <output id="res" aria-live="polite" title="برای کپی لمس کنید"></output>
         <button type="submit" class="icon-btn" title="نوشتن جواب روی کاغذ" aria-label="نوشتن جواب روی کاغذ">
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
         </button>
@@ -267,6 +457,8 @@ button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;s
         <button type="button" data-ins="sqrt(">√</button>
         <button type="button" data-ins="pi">π</button>
         <button type="button" data-ins="%">%</button>
+        <button type="button" data-act="bs" class="mp-act" title="حذف">⌫</button>
+        <button type="button" data-act="clr" class="mp-act" title="پاک">C</button>
       </div>
     </div>
 
@@ -274,14 +466,14 @@ button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;s
       <button id="exportModalBtn" class="icon-btn" title="ذخیره و خروجی" aria-label="ذخیره و خروجی">
         <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
       </button>
-      <button id="themeBtn" class="icon-btn" title="تغییر حالت شب و روز" aria-label="تغییر تم"></button>
+      <button id="themeBtn" class="icon-btn" title="تغییر سریع حالت شب و روز" aria-label="تغییر تم"></button>
       <button id="moreBtn" class="icon-btn" title="تنظیمات و امکانات" aria-label="منو">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="19" r="1.5" fill="currentColor"/></svg>
       </button>
     </div>
   </div>
 
-  <!-- Sub-Top: Document Profile Pill & Sheets -->
+  <!-- Sub-Top: Doc Profile & Sheets -->
   <div id="subTop">
     <button type="button" class="glass" id="docPill" title="مدیریت اسناد و پروفایل‌ها">
       <span id="saveDot" title="ذخیره خودکار فعال"></span>
@@ -291,20 +483,54 @@ button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;s
     <div class="glass" id="sheetsBar" aria-label="برگه‌ها"></div>
   </div>
 
+  <!-- Active Sheet Actions Popover -->
+  <div class="glass popover" id="sheetMenu" hidden>
+    <div class="pop-label" id="sheetMenuTitle" style="padding:0 6px">مدیریت برگه</div>
+    <button type="button" class="menu-item" id="shRename">
+      <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>تغییر نام برگه</span>
+    </button>
+    <button type="button" class="menu-item" id="shDup">
+      <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span>تکثیر برگه</span>
+    </button>
+    <button type="button" class="menu-item danger" id="shDel">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+      <span>حذف برگه</span>
+    </button>
+  </div>
+
   <!-- More Menu Popover -->
   <div class="glass popover" id="moreMenu" hidden>
-    <div class="pop-row">
+    <div class="pop-col">
+      <span class="pop-label">تم نمایش</span>
+      <div class="theme-grid">
+        <button type="button" class="theme-opt" data-theme-set="light">
+          <span class="theme-swatch" style="background:#f4f6fb"></span><span>روشن</span>
+        </button>
+        <button type="button" class="theme-opt" data-theme-set="sepia">
+          <span class="theme-swatch" style="background:#f6efe1"></span><span>کاهی</span>
+        </button>
+        <button type="button" class="theme-opt" data-theme-set="dark">
+          <span class="theme-swatch" style="background:#0f141d"></span><span>شب</span>
+        </button>
+        <button type="button" class="theme-opt" data-theme-set="oled">
+          <span class="theme-swatch" style="background:#000000"></span><span>مشکی</span>
+        </button>
+      </div>
+    </div>
+    <div class="pop-col">
       <span class="pop-label">نوع کاغذ</span>
-      <div style="display:flex;gap:3px">
-        <button type="button" data-paper="dots">نقطه</button>
-        <button type="button" data-paper="grid">شطرنج</button>
-        <button type="button" data-paper="lines">خط</button>
-        <button type="button" data-paper="blank">ساده</button>
+      <div class="chip-row">
+        <button type="button" class="chip" data-paper="dots">نقطه</button>
+        <button type="button" class="chip" data-paper="grid">شطرنج</button>
+        <button type="button" class="chip" data-paper="lines">خط</button>
+        <button type="button" class="chip" data-paper="blank">ساده</button>
       </div>
     </div>
     <div class="pop-row">
       <span class="pop-label">بزرگ‌نمایی</span>
-      <div style="display:flex;gap:3px;align-items:center">
+      <div style="display:flex;gap:2px;align-items:center">
         <button id="zout" class="icon-btn" title="کوچک‌نمایی" aria-label="کوچک‌نمایی">
           <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
         </button>
@@ -318,6 +544,14 @@ button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;s
       <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
       <span>نمایش کل صفحه</span>
     </button>
+    <button type="button" class="menu-item" id="resetViewBtn">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      <span>بازگشت به مبدا (100%)</span>
+    </button>
+    <button type="button" class="menu-item" id="zenBtn">
+      <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+      <span>حالت تمام‌صفحه (تمرکز)</span>
+    </button>
     <button type="button" class="menu-item" id="lockBtn">
       <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       <span id="lockLbl">قفل نوشتن (فقط مشاهده)</span>
@@ -326,12 +560,16 @@ button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;s
       <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
       <span id="clearLbl">پاک کردن این برگه</span>
     </button>
+    <div class="menu-meta">
+      <span id="statsItems">0 مورد</span>
+      <span>نسخه 1.2.0</span>
+    </div>
   </div>
 
   <!-- Empty State Hint -->
   <div id="hint">
-    با انگشت، قلم یا موس بنویس<br>
-    کاغذ از هر طرف بی‌انتهاست
+    <strong>کاغذ بی‌انتها آماده است</strong>
+    با یک لمس نقطه بگذار یا با کشیدن انگشت و قلم بنویس
   </div>
 
   <!-- Toast -->
@@ -340,42 +578,88 @@ button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;s
   <!-- Bottom Floating Dock -->
   <div id="dockWrap">
     <div class="glass popover" id="stylePop" hidden>
-      <div class="pop-row">
-        <span class="pop-label">رنگ</span>
-        <div id="colors" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      <!-- Preset Colors -->
+      <div class="pop-col">
+        <span class="pop-label">رنگ‌های اصلی</span>
+        <div class="swatch-row" id="colors"></div>
       </div>
-      <div class="pop-row">
-        <span class="pop-label">ضخامت</span>
-        <div id="sizes" style="display:flex;gap:6px;align-items:center"></div>
+
+      <!-- Saved Custom Colors -->
+      <div class="pop-col" id="savedColorsWrap">
+        <div class="cc-saved-head">
+          <span class="pop-label">رنگ‌های دلخواه ذخیره‌شده</span>
+          <button type="button" class="tiny-btn danger" id="delCustomColorBtn" hidden>حذف رنگ انتخابی</button>
+        </div>
+        <div class="swatch-row" id="savedColors"></div>
       </div>
-      <div class="pop-row" id="shapePickerRow" hidden>
-        <span class="pop-label">نوع شکل</span>
-        <div style="display:flex;gap:4px">
-          <button type="button" data-shape="line">خط</button>
-          <button type="button" data-shape="arrow">فلش</button>
-          <button type="button" data-shape="rect">مستطیل</button>
-          <button type="button" data-shape="circle">دایره</button>
+
+      <!-- Custom Color Builder Studio -->
+      <div id="customColorPanel" hidden>
+        <div class="cc-top">
+          <div class="cc-preview-wrap" title="باز کردن انتخاب‌گر رنگ">
+            <span id="ccPreview"></span>
+            <input type="color" id="ccNative" value="#e85d04" aria-label="انتخاب رنگ">
+          </div>
+          <input type="text" id="ccHex" value="#E85D04" maxlength="7" aria-label="کد هگز رنگ">
+        </div>
+        <div class="hsl-row">
+          <span>رنگ</span>
+          <input type="range" class="hsl-slider" id="ccH" min="0" max="360" value="24">
+        </div>
+        <div class="hsl-row">
+          <span>غنا</span>
+          <input type="range" class="hsl-slider" id="ccS" min="0" max="100" value="96">
+        </div>
+        <div class="hsl-row">
+          <span>نور</span>
+          <input type="range" class="hsl-slider" id="ccL" min="5" max="95" value="46">
+        </div>
+        <div class="cc-actions">
+          <button type="button" class="btn-soft" id="ccApplyBtn">فقط استفاده</button>
+          <button type="button" class="btn-primary" id="ccSaveBtn">+ ذخیره رنگ</button>
+        </div>
+      </div>
+
+      <!-- Thickness -->
+      <div class="pop-row">
+        <span class="pop-label">ضخامت قلم</span>
+        <div id="sizes" style="display:flex;gap:5px;align-items:center"></div>
+      </div>
+
+      <!-- Shapes -->
+      <div class="pop-col" id="shapePickerRow" hidden>
+        <div class="pop-row">
+          <span class="pop-label">نوع شکل</span>
+          <button type="button" class="chip" id="shapeFillBtn" aria-pressed="false">توخالی</button>
+        </div>
+        <div class="chip-row">
+          <button type="button" class="chip" data-shape="line">خط</button>
+          <button type="button" class="chip" data-shape="dash">خط‌چین</button>
+          <button type="button" class="chip" data-shape="arrow">فلش</button>
+          <button type="button" class="chip" data-shape="rect">مستطیل</button>
+          <button type="button" class="chip" data-shape="tri">مثلث</button>
+          <button type="button" class="chip" data-shape="circle">دایره</button>
         </div>
       </div>
     </div>
 
     <div class="glass" id="tools">
-      <button data-tool="pen" class="icon-btn" aria-pressed="true" title="قلم">
+      <button data-tool="pen" class="icon-btn" aria-pressed="true" title="قلم (P)">
         <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
       </button>
-      <button data-tool="mark" class="icon-btn" aria-pressed="false" title="هایلایتر">
+      <button data-tool="mark" class="icon-btn" aria-pressed="false" title="هایلایتر (H)">
         <svg viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
       </button>
-      <button data-tool="shape" class="icon-btn" aria-pressed="false" title="اشکال هندسی">
+      <button data-tool="shape" class="icon-btn" aria-pressed="false" title="اشکال هندسی (S)">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><circle cx="16.5" cy="16.5" r="4.5"/></svg>
       </button>
-      <button data-tool="text" class="icon-btn" aria-pressed="false" title="متن">
+      <button data-tool="text" class="icon-btn" aria-pressed="false" title="یادداشت متنی (T)">
         <svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
       </button>
-      <button data-tool="erase" class="icon-btn" aria-pressed="false" title="پاک‌کن">
+      <button data-tool="erase" class="icon-btn" aria-pressed="false" title="پاک‌کن (E)">
         <svg viewBox="0 0 24 24"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7M5 11l9 9"/></svg>
       </button>
-      <button data-tool="hand" class="icon-btn" aria-pressed="false" title="جابه‌جایی صفحه">
+      <button data-tool="hand" class="icon-btn" aria-pressed="false" title="جابه‌جایی صفحه (Space)">
         <svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8l-1.5-1.5a2 2 0 0 0-2.8 2.8l4.5 4.8A5 5 0 0 0 10 22h5a5 5 0 0 0 5-5v-4a2 2 0 0 0-2-2Z"/></svg>
       </button>
       <span class="sep"></span>
@@ -383,30 +667,56 @@ button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;s
         <span class="color-dot" id="activeDot"></span>
       </button>
       <span class="sep"></span>
-      <button id="undo" class="icon-btn" title="برگشت" aria-label="برگشت">
+      <button id="undo" class="icon-btn" title="برگشت (Ctrl+Z)" aria-label="برگشت" disabled>
         <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
       </button>
-      <button id="redo" class="icon-btn" title="جلو" aria-label="جلو">
+      <button id="redo" class="icon-btn" title="جلو (Ctrl+Shift+Z)" aria-label="جلو" disabled>
         <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
       </button>
     </div>
   </div>
 
-  <!-- Text Input Modal -->
+  <!-- Text Note Modal (Create & Edit) -->
   <div class="modal-back" id="modalBack" hidden>
     <div class="glass modal-card">
       <div class="modal-head">
-        <span class="modal-title">افزودن یادداشت متنی</span>
+        <span class="modal-title" id="textModalTitle">افزودن یادداشت متنی</span>
       </div>
       <textarea class="inp" id="textInput" placeholder="متن خود را بنویسید..." dir="auto"></textarea>
+      <div class="pop-row">
+        <span class="pop-label">اندازه متن</span>
+        <div class="chip-row" id="textSizeRow">
+          <button type="button" class="chip" data-tfs="16">کوچک</button>
+          <button type="button" class="chip" data-tfs="21" aria-pressed="true">متوسط</button>
+          <button type="button" class="chip" data-tfs="28">بزرگ</button>
+          <button type="button" class="chip" data-tfs="38">تیتر</button>
+        </div>
+      </div>
       <div class="modal-actions">
+        <button type="button" id="textDeleteBtn" class="danger" hidden>حذف متن</button>
+        <span style="flex:1"></span>
         <button type="button" id="textCancel">انصراف</button>
         <button type="button" id="textSave" class="btn-primary">تایید</button>
       </div>
     </div>
   </div>
 
-  <!-- Documents / Profiles Modal (Google Docs Style) -->
+  <!-- Custom Prompt / Confirm Modal (Replaces native prompt/confirm for Android WebView!) -->
+  <div class="modal-back" id="dialogModal" hidden>
+    <div class="glass modal-card" style="width:min(360px,100%)">
+      <div class="modal-head">
+        <span class="modal-title" id="dialogTitle">تایید</span>
+      </div>
+      <div id="dialogMsg" style="font-size:13px;color:var(--muted);line-height:1.6" hidden></div>
+      <input class="inp" id="dialogInput" hidden>
+      <div class="modal-actions">
+        <button type="button" id="dialogCancel">انصراف</button>
+        <button type="button" id="dialogOk" class="btn-primary">تایید</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Documents / Profiles Modal -->
   <div class="modal-back" id="docsModal" hidden>
     <div class="glass modal-card">
       <div class="modal-head">
@@ -417,11 +727,11 @@ button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;s
       </div>
       <div style="display:flex;gap:6px">
         <input class="inp" id="docSearch" placeholder="جستجو در اسناد..." style="flex:1">
-        <button type="button" class="btn-primary" id="newDocBtn" title="ساخت سند سفید جدید">+ سند جدید</button>
+        <button type="button" class="btn-primary" id="newDocBtn">+ سند جدید</button>
       </div>
       <div id="docsList"></div>
       <div class="modal-actions">
-        <button type="button" class="btn-soft" id="saveAsDocBtn">ذخیره با نام جدید (کپی)</button>
+        <button type="button" class="btn-soft" id="saveAsDocBtn">ذخیره کپی با نام جدید</button>
       </div>
     </div>
   </div>
@@ -430,37 +740,65 @@ button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;s
   <div class="modal-back" id="exportModal" hidden>
     <div class="glass modal-card">
       <div class="modal-head">
-        <span class="modal-title">ذخیره و خروجی گرفتن</span>
+        <span class="modal-title">ذخیره، اشتراک و خروجی</span>
         <button type="button" class="icon-btn" id="closeExportBtn" aria-label="بستن">
           <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <div style="display:flex;gap:6px;align-items:center">
         <input class="inp" id="exportNameInp" placeholder="نام سند..." style="flex:1">
-        <button type="button" class="btn-primary" id="saveProfileBtn">ذخیره در اپ</button>
+        <button type="button" class="btn-primary" id="saveProfileBtn">ذخیره نام</button>
+      </div>
+      <div class="seg-row">
+        <span class="pop-label">پس‌زمینه تصویر PNG</span>
+        <div class="chip-row" id="pngBgRow">
+          <button type="button" class="chip" data-pngbg="pattern" aria-pressed="true">با خطوط</button>
+          <button type="button" class="chip" data-pngbg="solid">ساده</button>
+          <button type="button" class="chip" data-pngbg="transparent">شفاف</button>
+        </div>
       </div>
       <div class="export-grid">
-        <button type="button" class="export-card" id="exPngBtn">
-          <span class="export-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
-          <span class="export-txt">
-            <b>ذخیره در گالری با کیفیت بسیار بالا (PNG 4K)</b>
-            <span>وضوح فوق‌العاده بالا برای زوم و دیدن تمام جزئیات</span>
-          </span>
-        </button>
-        <button type="button" class="export-card" id="exHtmlBtn">
-          <span class="export-ico"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-          <span class="export-txt">
-            <b>خروجی HTML تعاملی (کم‌حجم و قابل ویرایش)</b>
-            <span>یک فایل کامل که دیگران می‌توانند باز کنند و رویش تغییر دهند</span>
-          </span>
-        </button>
-        <button type="button" class="export-card" id="exSvgBtn">
-          <span class="export-ico"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
-          <span class="export-txt">
-            <b>خروجی وکتور بی‌نهایت باکیفیت (SVG)</b>
-            <span>فایل برداری سبک بدون افت کیفیت در هر بزرگ‌نمایی</span>
-          </span>
-        </button>
+        <div class="export-row">
+          <button type="button" class="export-card" id="exPngBtn">
+            <span class="export-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+            <span class="export-txt">
+              <b>تصویر بسیار باکیفیت (PNG 4K)</b>
+              <span>ذخیره در گالری (Pictures/Charknevis)</span>
+            </span>
+          </button>
+          <button type="button" class="export-share" id="shPngBtn" title="اشتراک‌گذاری تصویر" aria-label="اشتراک‌گذاری تصویر">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+          </button>
+        </div>
+        <div class="export-row">
+          <button type="button" class="export-card" id="exHtmlBtn">
+            <span class="export-ico"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+            <span class="export-txt">
+              <b>HTML تعاملی (کم‌حجم و قابل ویرایش)</b>
+              <span>ذخیره در Downloads/Charknevis</span>
+            </span>
+          </button>
+          <button type="button" class="export-share" id="shHtmlBtn" title="اشتراک‌گذاری HTML" aria-label="اشتراک‌گذاری HTML">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+          </button>
+        </div>
+        <div class="export-row">
+          <button type="button" class="export-card" id="exSvgBtn">
+            <span class="export-ico"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
+            <span class="export-txt">
+              <b>خروجی وکتور (SVG)</b>
+              <span>بی‌نهایت باکیفیت بدون افت وضوح</span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="pop-row" style="border-top:1px solid var(--line);padding-top:10px">
+        <span class="pop-label">پشتیبان‌گیری کل اسناد</span>
+        <div style="display:flex;gap:5px">
+          <button type="button" class="btn-soft tiny-btn" style="height:30px;padding:0 10px;font-size:11.5px" id="exportBackupBtn">دانلود بکاپ JSON</button>
+          <button type="button" class="chip" style="height:30px" id="importBackupBtn">بازیابی JSON</button>
+          <input type="file" id="importBackupInp" accept=".json,application/json">
+        </div>
       </div>
     </div>
   </div>
@@ -480,19 +818,28 @@ const COLORS=[
   ['#7c3aed','بنفش'],
   ['#0891b2','فیروزه‌ای']
 ];
+const THEME_META={
+  light:{bg:'#f4f6fb',dark:false,label:'روشن'},
+  sepia:{bg:'#f6efe1',dark:false,label:'کاهی'},
+  dark:{bg:'#0f141d',dark:true,label:'شب'},
+  oled:{bg:'#000000',dark:true,label:'مشکی'}
+};
 const SIZES=[[1.6,'نازک'],[3.2,'متوسط'],[6.5,'ضخیم'],[12,'خیلی ضخیم']];
+const MAX_UNDO=200;
 const uid=()=>'doc_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6);
 
 let lib={
   theme:'auto',
   activeDocId:'',
+  customColors:[],
   docs:{}
 };
 
-let tool='pen',shapeType='arrow',color='ink',size=1,locked=false;
+let tool='pen',shapeType='arrow',shapeFill=false,color='ink',size=1,locked=false,pngBg='pattern',textFs=21;
 let undoStack=[],redoStack=[];
-let cur=null,erased=null,mode=null,last,pinch,space=false,penSeen=false;
-let pendingTextPos=null,saveT=0,toastT=0,queued=false,armed=0;
+let cur=null,erased=null,mode=null,last=null,pinch=null,space=false,penSeen=false,eraserPt=null;
+let pendingTextPos=null,editingTextIdx=-1,saveT=0,toastT=0,queued=false,armed=0,zen=false;
+let dialogCb=null;
 const pts=new Map();
 
 function createBlankDoc(name){
@@ -507,7 +854,39 @@ function createBlankDoc(name){
   };
 }
 
-/* Load, Migrate & Handle Interactive Embedded HTML Doc */
+function normHex(raw){
+  if(typeof raw!=='string')return null;
+  let s=raw.trim().replace(/^#/,'');
+  if(/^[0-9a-fA-F]{3}$/.test(s))s=s.split('').map(ch=>ch+ch).join('');
+  if(!/^[0-9a-fA-F]{6}$/.test(s))return null;
+  return'#'+s.toLowerCase();
+}
+
+function hexToHsl(hex){
+  const h=normHex(hex)||'#e85d04';
+  const r=parseInt(h.slice(1,3),16)/255,gr=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255;
+  const max=Math.max(r,gr,b),min=Math.min(r,gr,b),d=max-min;
+  let hue=0,sat=0,lum=(max+min)/2;
+  if(d){
+    sat=d/(1-Math.abs(2*lum-1));
+    if(max===r)hue=((gr-b)/d+(gr<b?6:0))*60;
+    else if(max===gr)hue=((b-r)/d+2)*60;
+    else hue=((r-gr)/d+4)*60;
+  }
+  return[Math.round(hue),Math.round(sat*100),Math.round(lum*100)];
+}
+
+function hslToHex(h,s,l){
+  s/=100;l/=100;
+  const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;
+  let r=0,gr=0,b=0;
+  if(h<60){r=c;gr=x}else if(h<120){r=x;gr=c}else if(h<180){gr=c;b=x}
+  else if(h<240){gr=x;b=c}else if(h<300){r=x;b=c}else{r=c;b=x}
+  const toH=v=>Math.round((v+m)*255).toString(16).padStart(2,'0');
+  return'#'+toH(r)+toH(gr)+toH(b);
+}
+
+/* Load, Migrate & Restore Embedded Interactive HTML */
 function loadLibrary(){
   try{
     const raw=localStorage.getItem(LIB_KEY);
@@ -517,34 +896,43 @@ function loadLibrary(){
         lib={...lib,...parsed};
       }
     }
+    if(!Array.isArray(lib.customColors))lib.customColors=[];
     if(!Object.keys(lib.docs).length){
       const v2=localStorage.getItem(V2_KEY);
       const v1=localStorage.getItem(V1_KEY);
       if(v2){
         const d=JSON.parse(v2);
         lib.theme=d.theme||'auto';
-        const doc=createBlankDoc('چرک‌نویس اصلی');
-        doc.paper=d.paper||'dots';
-        doc.activeSheet=d.activeSheet||0;
-        doc.sheets=Array.isArray(d.sheets)&&d.sheets.length?d.sheets:doc.sheets;
-        lib.docs[doc.id]=doc;lib.activeDocId=doc.id;
+        const nd=createBlankDoc('چرک‌نویس اصلی');
+        nd.paper=d.paper||'dots';
+        nd.activeSheet=d.activeSheet||0;
+        nd.sheets=Array.isArray(d.sheets)&&d.sheets.length?d.sheets:nd.sheets;
+        lib.docs[nd.id]=nd;lib.activeDocId=nd.id;
       }else if(v1){
         const d=JSON.parse(v1);
-        const doc=createBlankDoc('چرک‌نویس اصلی');
-        doc.sheets=[{name:'برگه 1',items:d.items||[],view:d.view||{x:0,y:0,k:1}}];
-        lib.docs[doc.id]=doc;lib.activeDocId=doc.id;
+        const nd=createBlankDoc('چرک‌نویس اصلی');
+        nd.sheets=[{name:'برگه 1',items:d.items||[],view:d.view||{x:0,y:0,k:1}}];
+        lib.docs[nd.id]=nd;lib.activeDocId=nd.id;
       }
     }
-    /* Check if opened from an exported interactive HTML file */
     const embEl=$('#embedded-doc');
     if(embEl&&embEl.textContent.trim()&&embEl.textContent.trim()!=='null'){
       const emb=JSON.parse(embEl.textContent);
       if(emb&&emb.id&&Array.isArray(emb.sheets)){
         if(!lib.docs[emb.id]){
-          lib.docs[emb.id]=emb;
+          const copy={...emb};
+          delete copy.customColors;
+          delete copy.theme;
+          lib.docs[emb.id]=copy;
         }
         lib.activeDocId=emb.id;
         if(emb.theme)lib.theme=emb.theme;
+        if(Array.isArray(emb.customColors)){
+          for(const hex of emb.customColors){
+            const n=normHex(hex);
+            if(n&&!lib.customColors.includes(n))lib.customColors.push(n);
+          }
+        }
       }
     }
   }catch(e){}
@@ -556,6 +944,15 @@ function loadLibrary(){
   if(!lib.docs[lib.activeDocId]){
     lib.activeDocId=Object.keys(lib.docs)[0];
   }
+  const curDoc=lib.docs[lib.activeDocId];
+  if(!Array.isArray(curDoc.sheets)||!curDoc.sheets.length){
+    curDoc.sheets=[{name:'برگه 1',items:[],view:{x:0,y:0,k:1}}];
+  }
+  if(curDoc.activeSheet>=curDoc.sheets.length||curDoc.activeSheet<0)curDoc.activeSheet=0;
+  for(const s of curDoc.sheets){
+    if(!Array.isArray(s.items))s.items=[];
+    if(!s.view||!Number.isFinite(s.view.k))s.view={x:0,y:0,k:1};
+  }
 }
 loadLibrary();
 
@@ -566,72 +963,148 @@ const view=()=>sheet().view;
 
 function save(){
   doc().updatedAt=Date.now();
-  $('#saveDot').style.opacity='0.45';
+  $('#saveDot').style.opacity='0.4';
   clearTimeout(saveT);
-  saveT=setTimeout(flush,300);
+  saveT=setTimeout(flush,260);
 }
 function flush(){
+  clearTimeout(saveT);
   try{
     localStorage.setItem(LIB_KEY,JSON.stringify(lib));
     $('#saveDot').style.opacity='1';
-  }catch(e){showToast('خطا: حافظه مرورگر پر است')}
+  }catch(e){showToast('خطا: حافظه دستگاه پر است')}
 }
+window.__flushSave=flush;
 addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 
 function showToast(msg){
   const t=$('#toast');t.textContent=msg;t.hidden=false;
   clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2400);
 }
 
+/* Custom In-App Dialog (replaces window.prompt / window.confirm) */
+function openDialog({title,msg='',value=null,okText='تایید',danger=false,onOk}){
+  closePopovers();
+  $('#dialogTitle').textContent=title;
+  $('#dialogMsg').textContent=msg;$('#dialogMsg').hidden=!msg;
+  const inp=$('#dialogInput');
+  if(value!==null){inp.hidden=false;inp.value=value;setTimeout(()=>{inp.focus();inp.select()},40)}
+  else{inp.hidden=true;inp.value=''}
+  const ok=$('#dialogOk');
+  ok.textContent=okText;
+  ok.className=danger?'btn-danger':'btn-primary';
+  dialogCb=onOk;
+  $('#dialogModal').hidden=false;
+}
+$('#dialogCancel').onclick=()=>{$('#dialogModal').hidden=true;dialogCb=null};
+$('#dialogOk').onclick=()=>{
+  const cb=dialogCb,val=$('#dialogInput').hidden?true:$('#dialogInput').value;
+  $('#dialogModal').hidden=true;dialogCb=null;
+  if(cb)cb(val);
+};
+$('#dialogInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();$('#dialogOk').click()}
+  else if(e.key==='Escape')$('#dialogCancel').click();
+});
+
 /* Theme Handling */
-function isDarkEffective(){
-  if(lib.theme==='dark')return true;
-  if(lib.theme==='light')return false;
-  return matchMedia('(prefers-color-scheme:dark)').matches;
+function resolvedTheme(){
+  if(THEME_META[lib.theme])return lib.theme;
+  return matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
 }
 function applyTheme(){
-  const dark=isDarkEffective();
-  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
-  $('#themeBtn').innerHTML=dark
+  const key=resolvedTheme(),meta=THEME_META[key];
+  document.documentElement.setAttribute('data-theme',key);
+  $('#themeBtn').innerHTML=meta.dark
     ?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>'
     :'<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
-  $('#activeDot').style.background=color==='ink'?'var(--ink)':color;
-  if(window.AndroidBridge&&AndroidBridge.setTheme){
-    try{AndroidBridge.setTheme(dark)}catch(e){}
+  $$('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet===key));
+  updateActiveColorUI();
+  if(window.AndroidBridge){
+    try{
+      if(AndroidBridge.setThemeColors)AndroidBridge.setThemeColors(meta.bg,meta.dark);
+      else if(AndroidBridge.setTheme)AndroidBridge.setTheme(meta.dark);
+    }catch(e){}
   }
   draw();
 }
 $('#themeBtn').onclick=()=>{
-  lib.theme=isDarkEffective()?'light':'dark';
+  const meta=THEME_META[resolvedTheme()];
+  lib.theme=meta.dark?'light':'dark';
   applyTheme();save();
   showToast(lib.theme==='dark'?'حالت شب فعال شد':'حالت روز فعال شد');
 };
+$$('[data-theme-set]').forEach(b=>b.onclick=()=>{
+  lib.theme=b.dataset.themeSet;
+  applyTheme();save();
+  showToast('تم «'+THEME_META[lib.theme].label+'» فعال شد');
+});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(lib.theme==='auto')applyTheme()});
 
-/* Document Profiles Manager */
+/* History UI */
+function syncUndoUI(){
+  $('#undo').disabled=undoStack.length===0;
+  $('#redo').disabled=redoStack.length===0;
+}
+
+/* Document Profiles Manager with Live Thumbnails */
 function syncDocUI(){
   const d=doc();
   $('#docTitle').textContent=d.name;
   $$('[data-paper]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.paper===(d.paper||'dots')));
   renderSheets();
+  syncUndoUI();
+  $('#statsItems').textContent=items().length+' مورد در این برگه';
+}
+
+function renderThumb(canvasEl,d){
+  const sh=d.sheets[d.activeSheet]||d.sheets[0];
+  const list=sh&&sh.items?sh.items:[];
+  const r=devicePixelRatio||1,W=56,H=44;
+  canvasEl.width=W*r;canvasEl.height=H*r;
+  const ctx=canvasEl.getContext('2d');
+  ctx.scale(r,r);
+  ctx.fillStyle=css('--paper');ctx.fillRect(0,0,W,H);
+  if(!list.length){
+    ctx.fillStyle=css('--dot');
+    for(let x=10;x<W;x+=12)for(let y=10;y<H;y+=12)ctx.fillRect(x,y,1.3,1.3);
+    return;
+  }
+  const[a,b,c,e]=getBounds(list);
+  const k=Math.min((W-10)/(Math.max(10,c-a)),(H-10)/(Math.max(10,e-b)));
+  ctx.translate(W/2-(a+c)/2*k,H/2-(b+e)/2*k);
+  ctx.scale(k,k);
+  const ink=css('--ink');
+  for(const s of list)drawItem(ctx,s,ink);
+}
+
+function formatTimeFa(ts){
+  try{
+    const d=new Date(ts||Date.now());
+    return d.toLocaleDateString('fa-IR',{month:'short',day:'numeric'})+' • '+d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){return''}
 }
 
 function renderDocsList(){
   const q=($('#docSearch').value||'').trim().toLowerCase();
   const box=$('#docsList');box.innerHTML='';
   const list=Object.values(lib.docs).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  let shown=0;
   for(const d of list){
     if(q&&!d.name.toLowerCase().includes(q))continue;
+    shown++;
     const totalItems=d.sheets.reduce((acc,s)=>acc+(s.items?s.items.length:0),0);
     const row=document.createElement('div');
     row.className='doc-item'+(d.id===lib.activeDocId?' active':'');
-    const meta=document.createElement('div');
-    meta.className='doc-meta';
-    const dt=new Date(d.updatedAt||Date.now());
-    const timeStr=dt.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
-    meta.innerHTML=`<div class="doc-name"></div><div class="doc-sub">${d.sheets.length} برگه • ${totalItems} مورد • ${timeStr}</div>`;
-    meta.querySelector('.doc-name').textContent=d.name;
+    const thumb=document.createElement('canvas');thumb.className='doc-thumb';
+    const meta=document.createElement('div');meta.className='doc-meta';
+    const nm=document.createElement('div');nm.className='doc-name';nm.textContent=d.name;
+    const sub=document.createElement('div');sub.className='doc-sub';
+    sub.textContent=`${d.sheets.length} برگه • ${totalItems} مورد • ${formatTimeFa(d.updatedAt)}`;
+    meta.append(nm,sub);
     row.onclick=()=>{
+      flush();
       lib.activeDocId=d.id;undoStack=[];redoStack=[];
       syncDocUI();save();draw();
       $('#docsModal').hidden=true;
@@ -642,21 +1115,45 @@ function renderDocsList(){
     ren.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
     ren.onclick=e=>{
       e.stopPropagation();
-      const next=prompt('نام جدید سند:',d.name);
-      if(next&&next.trim()){d.name=next.trim();save();syncDocUI();renderDocsList()}
+      openDialog({
+        title:'تغییر نام سند',
+        value:d.name,
+        okText:'ذخیره',
+        onOk:val=>{
+          const t=String(val||'').trim();
+          if(t){d.name=t;save();syncDocUI();renderDocsList();showToast('نام سند تغییر کرد')}
+        }
+      });
     };
     const del=document.createElement('button');del.type='button';del.className='icon-btn danger';del.title='حذف';
     del.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
     del.onclick=e=>{
       e.stopPropagation();
-      if(Object.keys(lib.docs).length<=1){showToast('حداقل یک سند باید بماند');return}
-      delete lib.docs[d.id];
-      if(lib.activeDocId===d.id)lib.activeDocId=Object.keys(lib.docs)[0];
-      save();syncDocUI();renderDocsList();draw();
+      if(Object.keys(lib.docs).length<=1){showToast('حداقل یک سند باید باقی بماند');return}
+      openDialog({
+        title:'حذف سند',
+        msg:`سند «${d.name}» حذف شود؟`,
+        okText:'حذف',
+        danger:true,
+        onOk:()=>{
+          delete lib.docs[d.id];
+          if(lib.activeDocId===d.id)lib.activeDocId=Object.keys(lib.docs)[0];
+          undoStack=[];redoStack=[];
+          save();syncDocUI();renderDocsList();draw();
+          showToast('سند حذف شد');
+        }
+      });
     };
     btns.append(ren,del);
-    row.append(meta,btns);
+    row.append(thumb,meta,btns);
     box.append(row);
+    renderThumb(thumb,d);
+  }
+  if(!shown){
+    const empty=document.createElement('div');
+    empty.style.cssText='text-align:center;color:var(--muted);padding:18px;font-size:13px';
+    empty.textContent='سندی پیدا نشد';
+    box.append(empty);
   }
 }
 
@@ -670,25 +1167,25 @@ $('#closeDocsBtn').onclick=()=>$('#docsModal').hidden=true;
 $('#docSearch').oninput=renderDocsList;
 
 $('#newDocBtn').onclick=()=>{
+  flush();
   const nd=createBlankDoc();
   lib.docs[nd.id]=nd;lib.activeDocId=nd.id;
   undoStack=[];redoStack=[];
   syncDocUI();save();draw();
   $('#docsModal').hidden=true;
-  showToast('پروفایل جدید با صفحه سفید ساخته شد');
+  showToast('سند جدید سفید ساخته شد');
 };
 $('#saveAsDocBtn').onclick=()=>{
   const curDoc=doc();
   const copy=JSON.parse(JSON.stringify(curDoc));
-  copy.id=uid();
-  copy.name=curDoc.name+' (کپی)';
-  copy.updatedAt=Date.now();
+  copy.id=uid();copy.name=curDoc.name+' (کپی)';copy.updatedAt=Date.now();
   lib.docs[copy.id]=copy;lib.activeDocId=copy.id;
+  undoStack=[];redoStack=[];
   syncDocUI();save();renderDocsList();
   showToast('کپی سند ذخیره شد');
 };
 
-/* Sheets UI */
+/* Sheets UI + Touch-Friendly Active Sheet Menu */
 function renderSheets(){
   const d=doc(),bar=$('#sheetsBar');bar.innerHTML='';
   d.sheets.forEach((s,idx)=>{
@@ -696,12 +1193,19 @@ function renderSheets(){
     b.type='button';
     b.className='sheet-tab'+(idx===d.activeSheet?' active':'');
     b.textContent=s.name;
-    b.onclick=()=>{
-      if(idx===d.activeSheet)return;
+    b.onclick=e=>{
+      e.stopPropagation();
+      if(idx===d.activeSheet){
+        $('#sheetMenuTitle').textContent='مدیریت «'+s.name+'»';
+        const m=$('#sheetMenu');
+        $('#moreMenu').hidden=true;$('#stylePop').hidden=true;
+        m.hidden=!m.hidden;
+        return;
+      }
+      $('#sheetMenu').hidden=true;
       d.activeSheet=idx;undoStack=[];redoStack=[];
-      renderSheets();save();draw();
+      syncDocUI();save();draw();
     };
-    b.oncontextmenu=e=>{e.preventDefault();deleteSheet(idx)};
     bar.append(b);
   });
   if(d.sheets.length<12){
@@ -709,24 +1213,57 @@ function renderSheets(){
     add.type='button';add.className='sheet-add';add.title='برگه جدید';
     add.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
     add.onclick=()=>{
+      $('#sheetMenu').hidden=true;
       d.sheets.push({name:'برگه '+(d.sheets.length+1),items:[],view:{x:0,y:0,k:1}});
-      d.activeSheet=d.sheets.length-1;
-      undoStack=[];redoStack=[];
-      renderSheets();save();draw();
+      d.activeSheet=d.sheets.length-1;undoStack=[];redoStack=[];
+      syncDocUI();save();draw();
       showToast('برگه جدید ساخته شد');
     };
     bar.append(add);
   }
 }
-function deleteSheet(idx){
+$('#shRename').onclick=()=>{
+  $('#sheetMenu').hidden=true;
+  const s=sheet();
+  openDialog({
+    title:'تغییر نام برگه',
+    value:s.name,
+    okText:'ذخیره',
+    onOk:val=>{
+      const t=String(val||'').trim();
+      if(t){s.name=t;save();renderSheets();showToast('نام برگه تغییر کرد')}
+    }
+  });
+};
+$('#shDup').onclick=()=>{
+  $('#sheetMenu').hidden=true;
+  const d=doc();
+  if(d.sheets.length>=12){showToast('حداکثر 12 برگه مجاز است');return}
+  const copy=JSON.parse(JSON.stringify(sheet()));
+  copy.name=sheet().name+' (کپی)';
+  d.sheets.splice(d.activeSheet+1,0,copy);
+  d.activeSheet++;undoStack=[];redoStack=[];
+  syncDocUI();save();draw();
+  showToast('برگه تکثیر شد');
+};
+$('#shDel').onclick=()=>{
+  $('#sheetMenu').hidden=true;
   const d=doc();
   if(d.sheets.length<=1){showToast('حداقل یک برگه لازم است');return}
-  d.sheets.splice(idx,1);
-  if(d.activeSheet>=d.sheets.length)d.activeSheet=d.sheets.length-1;
-  undoStack=[];redoStack=[];
-  renderSheets();save();draw();
-  showToast('برگه حذف شد');
-}
+  openDialog({
+    title:'حذف برگه',
+    msg:`«${sheet().name}» حذف شود؟`,
+    okText:'حذف',
+    danger:true,
+    onOk:()=>{
+      d.sheets.splice(d.activeSheet,1);
+      if(d.activeSheet>=d.sheets.length)d.activeSheet=d.sheets.length-1;
+      undoStack=[];redoStack=[];
+      syncDocUI();save();draw();
+      showToast('برگه حذف شد');
+    }
+  });
+};
 
 /* Rendering */
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -740,7 +1277,7 @@ function drawPaper(ctx,w,h,v,paperMode){
   const ox=((v.x%step)+step)%step,oy=((v.y%step)+step)%step;
   if(paperMode==='dots'){
     ctx.fillStyle=css('--dot');
-    for(let x=ox;x<w;x+=step)for(let y=oy;y<h;y+=step)ctx.fillRect(x,y,1.6,1.6);
+    for(let x=ox;x<w;x+=step)for(let y=oy;y<h;y+=step)ctx.fillRect(x,y,1.65,1.65);
   }else if(paperMode==='grid'){
     ctx.strokeStyle=css('--grid');ctx.lineWidth=1;ctx.beginPath();
     for(let x=ox;x<w;x+=step){ctx.moveTo(x,0);ctx.lineTo(x,h)}
@@ -753,13 +1290,23 @@ function drawPaper(ctx,w,h,v,paperMode){
   }
 }
 
+function isDotStroke(p){
+  if(!p||p.length<2)return false;
+  if(p.length===2)return true;
+  const x0=p[0],y0=p[1];
+  for(let i=2;i<p.length;i+=2){
+    if(Math.hypot(p[i]-x0,p[i+1]-y0)>=0.6)return false;
+  }
+  return true;
+}
+
 function drawItem(ctx,s,ink){
   const c=s.c==='ink'?ink:s.c;
   ctx.save();
-  if(s.a)ctx.globalAlpha=s.a;
+  if(s.a!=null&&s.a<1)ctx.globalAlpha=s.a;
   if(s.t!=null){
     ctx.fillStyle=c;
-    const fs=s.fs||20;
+    const fs=s.fs||21;
     ctx.font=s.mono?`${fs}px ui-monospace,Menlo,monospace`:`500 ${fs}px ${css('--font')}`;
     const lines=String(s.t).split('\n');
     const isRtl=/[\u0600-\u06FF]/.test(s.t);
@@ -769,16 +1316,27 @@ function drawItem(ctx,s,ink){
     ctx.restore();return;
   }
   if(s.sh){
-    ctx.strokeStyle=c;ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.strokeStyle=c;ctx.fillStyle=c;
+    ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';
     const [x1,y1,x2,y2]=s.sh;
-    ctx.beginPath();
     if(s.k==='rect'){
-      ctx.strokeRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1));
+      const rx=Math.min(x1,x2),ry=Math.min(y1,y2),rw=Math.abs(x2-x1),rh=Math.abs(y2-y1);
+      if(s.fill){ctx.globalAlpha=(s.a||1)*0.22;ctx.fillRect(rx,ry,rw,rh);ctx.globalAlpha=s.a||1}
+      ctx.strokeRect(rx,ry,rw,rh);
     }else if(s.k==='circle'){
-      const cx=(x1+x2)/2,cy=(y1+y2)/2,rx=Math.abs(x2-x1)/2,ry=Math.abs(y2-y1)/2;
-      ctx.ellipse(cx,cy,Math.max(1,rx),Math.max(1,ry),0,0,Math.PI*2);ctx.stroke();
+      const cx=(x1+x2)/2,cy=(y1+y2)/2,rx=Math.max(1,Math.abs(x2-x1)/2),ry=Math.max(1,Math.abs(y2-y1)/2);
+      ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);
+      if(s.fill){ctx.globalAlpha=(s.a||1)*0.22;ctx.fill();ctx.globalAlpha=s.a||1}
+      ctx.stroke();
+    }else if(s.k==='tri'){
+      const mx=(x1+x2)/2;
+      ctx.beginPath();ctx.moveTo(mx,y1);ctx.lineTo(x2,y2);ctx.lineTo(x1,y2);ctx.closePath();
+      if(s.fill){ctx.globalAlpha=(s.a||1)*0.22;ctx.fill();ctx.globalAlpha=s.a||1}
+      ctx.stroke();
     }else{
-      ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+      if(s.k==='dash')ctx.setLineDash([s.w*3,s.w*2.6]);
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+      ctx.setLineDash([]);
       if(s.k==='arrow'){
         const ang=Math.atan2(y2-y1,x2-x1),hl=Math.max(10,s.w*4);
         ctx.beginPath();
@@ -790,85 +1348,143 @@ function drawItem(ctx,s,ink){
     ctx.restore();return;
   }
   const p=s.p;if(!p||p.length<2){ctx.restore();return}
+  /* FIX: Render single-tap dots as a true filled circle so WebView/Skia never drops them */
+  if(isDotStroke(p)){
+    ctx.fillStyle=c;
+    ctx.beginPath();
+    ctx.arc(p[0],p[1],Math.max(s.w/2,0.5),0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();return;
+  }
   ctx.strokeStyle=c;ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';
   ctx.beginPath();ctx.moveTo(p[0],p[1]);
-  if(p.length===2)ctx.lineTo(p[0]+0.01,p[1]);
-  for(let i=2;i<p.length-2;i+=2)ctx.quadraticCurveTo(p[i],p[i+1],(p[i]+p[i+2])/2,(p[i+1]+p[i+3])/2);
-  if(p.length>2)ctx.lineTo(p[p.length-2],p[p.length-1]);
+  if(p.length===4){
+    ctx.lineTo(p[2],p[3]);
+  }else{
+    for(let i=2;i<p.length-2;i+=2)ctx.quadraticCurveTo(p[i],p[i+1],(p[i]+p[i+2])/2,(p[i+1]+p[i+3])/2);
+    ctx.lineTo(p[p.length-2],p[p.length-1]);
+  }
   ctx.stroke();ctx.restore();
 }
 
 function render(){
   queued=false;
   const r=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  if(w<=0||h<=0)return;
   if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
   g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
   const v=view();
   drawPaper(g,w,h,v,doc().paper||'dots');
+  g.save();
   g.translate(v.x,v.y);g.scale(v.k,v.k);
   const ink=css('--ink'),list=items();
   for(const s of list)drawItem(g,s,ink);
+  g.restore();
+
+  /* Live Eraser Ring */
+  if(mode==='erase'&&eraserPt){
+    g.save();
+    g.strokeStyle=css('--danger');g.lineWidth=1.5;g.setLineDash([4,3]);
+    g.beginPath();g.arc(eraserPt[0],eraserPt[1],14,0,Math.PI*2);g.stroke();
+    g.restore();
+  }
+
   $('#zoomBadge').textContent=Math.round(v.k*100)+'%';
   $('#hint').hidden=list.length>0;
+  $('#statsItems').textContent=list.length+' مورد در این برگه';
 }
 
 /* History */
-function commit(op){undoStack.push(op);redoStack=[];save();draw()}
+function commit(op){
+  undoStack.push(op);
+  if(undoStack.length>MAX_UNDO)undoStack.shift();
+  redoStack=[];
+  syncUndoUI();save();draw();
+}
 function applyOp(op,back){
   const list=items();
   if(op.add){
     if(back){const idx=list.indexOf(op.add);if(idx>=0)list.splice(idx,1)}
     else list.push(op.add);
-  }else if(back){
-    for(let i=op.del.length-1;i>=0;i--)list.splice(op.del[i][0],0,op.del[i][1]);
-  }else{
-    for(const[i]of op.del)list.splice(i,1);
+  }else if(op.edit){
+    list[op.idx]=back?op.before:op.after;
+  }else if(op.del){
+    if(back){for(let i=op.del.length-1;i>=0;i--)list.splice(op.del[i][0],0,op.del[i][1])}
+    else{for(const[i]of op.del)list.splice(i,1)}
   }
 }
 function stepHistory(from,to,back){
   if(cur||erased)return;
   const op=from.pop();if(!op)return;
-  applyOp(op,back);to.push(op);save();draw();
+  applyOp(op,back);to.push(op);
+  syncUndoUI();save();draw();
 }
 
 /* Coordinates & Zoom */
 const pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
 const world=([x,y])=>{const v=view();return[(x-v.x)/v.k,(y-v.y)/v.k]};
 function zoomAt(f,[x,y]){
+  if(!Number.isFinite(f)||f<=0)return;
   const v=view(),k=Math.min(8,Math.max(.08,v.k*f)),q=k/v.k;
   sheet().view={x:x-(x-v.x)*q,y:y-(y-v.y)*q,k};
   save();draw();
 }
 
-/* Eraser */
+/* Hit Testing */
 function segDist(x,y,a,b,c,d){
   const dx=c-a,dy=d-b,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/l)):0;
   return Math.hypot(x-a-t*dx,y-b-t*dy);
+}
+function hitTextItem(x,y,s,pad){
+  const lines=String(s.t).split('\n'),fs=s.fs||21;
+  const maxLen=Math.max(...lines.map(l=>l.length))*fs*0.62+8;
+  const isRtl=/[\u0600-\u06FF]/.test(s.t);
+  const minX=isRtl?s.x-maxLen:s.x,maxX=isRtl?s.x:s.x+maxLen;
+  return x>minX-pad&&x<maxX+pad&&y>s.y-fs-pad&&y<s.y+lines.length*fs*1.45+pad;
+}
+function findTextAt(pt){
+  const[x,y]=world(pt),r=10/view().k,list=items();
+  for(let i=list.length-1;i>=0;i--){
+    if(list[i].t!=null&&hitTextItem(x,y,list[i],r))return i;
+  }
+  return -1;
 }
 function eraseAt(pt){
   const[x,y]=world(pt),v=view(),r=14/v.k,list=items();
   for(let i=list.length-1;i>=0;i--){
     const s=list[i];let hit=false;
     if(s.t!=null){
-      const lines=String(s.t).split('\n'),fs=s.fs||20;
-      const maxLen=Math.max(...lines.map(l=>l.length))*fs*0.62;
-      const isRtl=/[\u0600-\u06FF]/.test(s.t);
-      const minX=isRtl?s.x-maxLen:s.x,maxX=isRtl?s.x:s.x+maxLen;
-      hit=x>minX-r&&x<maxX+r&&y>s.y-fs-r&&y<s.y+lines.length*fs*1.45+r;
+      hit=hitTextItem(x,y,s,r);
     }else if(s.sh){
       const[x1,y1,x2,y2]=s.sh;
       if(s.k==='rect'){
         const minX=Math.min(x1,x2),maxX=Math.max(x1,x2),minY=Math.min(y1,y2),maxY=Math.max(y1,y2);
-        hit=(segDist(x,y,minX,minY,maxX,minY)<r+s.w/2)||(segDist(x,y,maxX,minY,maxX,maxY)<r+s.w/2)||
-            (segDist(x,y,maxX,maxY,minX,maxY)<r+s.w/2)||(segDist(x,y,minX,maxY,minX,minY)<r+s.w/2);
+        if(s.fill&&x>=minX-r&&x<=maxX+r&&y>=minY-r&&y<=maxY+r)hit=true;
+        else hit=(segDist(x,y,minX,minY,maxX,minY)<r+s.w/2)||(segDist(x,y,maxX,minY,maxX,maxY)<r+s.w/2)||
+                 (segDist(x,y,maxX,maxY,minX,maxY)<r+s.w/2)||(segDist(x,y,minX,maxY,minX,minY)<r+s.w/2);
       }else if(s.k==='circle'){
-        const cx=(x1+x2)/2,cy=(y1+y2)/2,rx=Math.abs(x2-x1)/2||1,ry=Math.abs(y2-y1)/2||1;
-        hit=Math.abs(Math.hypot((x-cx)/rx,(y-cy)/ry)-1)<(r+s.w)/Math.min(rx,ry);
+        const cx=(x1+x2)/2,cy=(y1+y2)/2,rx=Math.max(4,Math.abs(x2-x1)/2),ry=Math.max(4,Math.abs(y2-y1)/2);
+        const d=Math.hypot((x-cx)/rx,(y-cy)/ry);
+        hit=s.fill?d<=1.08:Math.abs(d-1)<(r+s.w)/Math.min(rx,ry);
+      }else if(s.k==='tri'){
+        const mx=(x1+x2)/2;
+        hit=(segDist(x,y,mx,y1,x2,y2)<r+s.w/2)||(segDist(x,y,x2,y2,x1,y2)<r+s.w/2)||(segDist(x,y,x1,y2,mx,y1)<r+s.w/2);
+        if(!hit&&s.fill){
+          const minX=Math.min(x1,x2),maxX=Math.max(x1,x2),minY=Math.min(y1,y2),maxY=Math.max(y1,y2);
+          if(x>=minX-r&&x<=maxX+r&&y>=minY-r&&y<=maxY+r){
+            const s1=(x-x2)*(y1-y2)-(mx-x2)*(y-y2),s2=(x-x1)*(y2-y2)-(x2-x1)*(y-y2),s3=(x-mx)*(y2-y1)-(x1-mx)*(y-y1);
+            hit=!(((s1<0)||(s2<0)||(s3<0))&&((s1>0)||(s2>0)||(s3>0)));
+          }
+        }
       }else hit=segDist(x,y,x1,y1,x2,y2)<r+s.w/2;
-    }else{
-      for(let j=0;j<s.p.length&&!hit;j+=2){
-        const n=j+2<s.p.length?j+2:j;
-        hit=segDist(x,y,s.p[j],s.p[j+1],s.p[n],s.p[n+1])<r+s.w/2;
+    }else if(s.p&&s.p.length>=2){
+      if(isDotStroke(s.p)){
+        hit=Math.hypot(x-s.p[0],y-s.p[1])<r+s.w/2;
+      }else{
+        for(let j=0;j<s.p.length&&!hit;j+=2){
+          const n=j+2<s.p.length?j+2:j;
+          hit=segDist(x,y,s.p[j],s.p[j+1],s.p[n],s.p[n+1])<r+s.w/2;
+        }
       }
     }
     if(hit){erased.push([i,s]);list.splice(i,1)}
@@ -883,7 +1499,7 @@ function finish(){
     else commit({add:s});
   }
   if(erased){const d=erased;erased=null;if(d.length)commit({del:d})}
-  mode=null;
+  eraserPt=null;mode=null;draw();
 }
 
 function two(){
@@ -891,29 +1507,39 @@ function two(){
   return{m:[(a[0]+b[0])/2,(a[1]+b[1])/2],d:Math.hypot(a[0]-b[0],a[1]-b[1])||1};
 }
 
-/* Pointer Events */
+/* Pointer Events (touch/pen/mouse safe) */
 cv.addEventListener('pointerdown',e=>{
   e.preventDefault();closePopovers();
-  if(document.activeElement)document.activeElement.blur();
-  cv.setPointerCapture(e.pointerId);
+  if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
+  try{cv.setPointerCapture(e.pointerId)}catch(_){}
   if(e.pointerType==='pen')penSeen=true;
   const p=pos(e);pts.set(e.pointerId,p);
-  if(pts.size===2){if(cur){items().pop();cur=null;draw()}finish();mode='pinch';pinch=two();return}
+  if(pts.size===2){
+    if(cur){items().pop();cur=null;draw()}
+    finish();mode='pinch';pinch=two();return;
+  }
   if(pts.size>2)return;
   last=p;
+  const primary=e.pointerType!=='mouse'||e.button===0||e.button===-1;
   if(locked||tool==='hand'||space||e.button===1||(penSeen&&e.pointerType==='touch')){
     mode='pan';
   }else if(tool==='erase'){
-    mode='erase';erased=[];eraseAt(p);
-  }else if(tool==='text'&&e.button===0){
-    pendingTextPos=world(p);openTextModal();
-  }else if(tool==='shape'&&e.button===0){
+    mode='erase';erased=[];eraserPt=p;eraseAt(p);
+  }else if(tool==='text'&&primary){
+    const hitIdx=findTextAt(p);
+    if(hitIdx>=0){
+      editingTextIdx=hitIdx;pendingTextPos=null;openTextModal(items()[hitIdx]);
+    }else{
+      editingTextIdx=-1;pendingTextPos=world(p);openTextModal(null);
+    }
+  }else if(tool==='shape'&&primary){
     mode='shape';const w=world(p);
-    cur={c:color,w:SIZES[size][0]/view().k,k:shapeType,sh:[w[0],w[1],w[0],w[1]]};
+    cur={c:color,w:SIZES[size][0]/view().k,k:shapeType,fill:shapeFill,sh:[w[0],w[1],w[0],w[1]]};
     items().push(cur);draw();
-  }else if(e.button===0){
+  }else if(primary){
     mode='draw';const isMark=tool==='mark';
-    cur={c:color,w:(isMark?SIZES[size][0]*4.5:SIZES[size][0])/view().k,a:isMark?0.34:1,p:world(p)};
+    const w0=world(p);
+    cur={c:color,w:(isMark?SIZES[size][0]*4.5:SIZES[size][0])/view().k,a:isMark?0.34:1,p:[w0[0],w0[1]]};
     items().push(cur);draw();
   }
 });
@@ -924,24 +1550,39 @@ cv.addEventListener('pointermove',e=>{
     const n=two(),v=view();
     v.x+=n.m[0]-pinch.m[0];v.y+=n.m[1]-pinch.m[1];
     zoomAt(n.d/pinch.d,n.m);pinch=n;
-  }else if(mode==='pan'){
+  }else if(mode==='pan'&&last){
     const v=view();v.x+=p[0]-last[0];v.y+=p[1]-last[1];last=p;save();draw();
-  }else if(mode==='erase')eraseAt(p);
-  else if(mode==='shape'&&cur){const w=world(p);cur.sh[2]=w[0];cur.sh[3]=w[1];draw()}
-  else if(mode==='draw'&&cur){cur.p.push(...world(p));draw()}
+  }else if(mode==='erase'){
+    eraserPt=p;eraseAt(p);
+  }else if(mode==='shape'&&cur){
+    const w=world(p);
+    if(e.shiftKey&&(cur.k==='rect'||cur.k==='circle')){
+      const dx=w[0]-cur.sh[0],dy=w[1]-cur.sh[1],m=Math.max(Math.abs(dx),Math.abs(dy));
+      cur.sh[2]=cur.sh[0]+Math.sign(dx||1)*m;
+      cur.sh[3]=cur.sh[1]+Math.sign(dy||1)*m;
+    }else{cur.sh[2]=w[0];cur.sh[3]=w[1]}
+    draw();
+  }else if(mode==='draw'&&cur){
+    const w=world(p),arr=cur.p,lx=arr[arr.length-2],ly=arr[arr.length-1];
+    if(Math.hypot(w[0]-lx,w[1]-ly)>=0.25/view().k){arr.push(w[0],w[1]);draw()}
+  }
 });
-const up=e=>{if(!pts.delete(e.pointerId))return;if(!pts.size)finish()};
+const up=e=>{
+  if(!pts.delete(e.pointerId))return;
+  if(pts.size===1&&mode==='pinch'){mode='pan';last=[...pts.values()][0];pinch=null;return}
+  if(!pts.size)finish();
+};
 cv.addEventListener('pointerup',up);
 cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{
   e.preventDefault();
-  if(e.ctrlKey||e.metaKey)zoomAt(Math.exp(-e.deltaY*.01),pos(e));
+  if(e.ctrlKey||e.metaKey)zoomAt(Math.exp(-e.deltaY*.008),pos(e));
   else{const v=view();v.x-=e.deltaX;v.y-=e.deltaY;save();draw()}
 },{passive:false});
 
-/* Tool & Style Controls */
+/* Popovers & Tools */
 function closePopovers(){
-  $('#stylePop').hidden=true;$('#moreMenu').hidden=true;$('#mathPad').hidden=true;
+  $('#stylePop').hidden=true;$('#moreMenu').hidden=true;$('#mathPad').hidden=true;$('#sheetMenu').hidden=true;
 }
 function setTool(t){
   tool=t;
@@ -953,21 +1594,117 @@ $$('[data-tool]').forEach(b=>b.onclick=()=>{
   const next=b.dataset.tool;
   if(next==='shape'&&tool==='shape')$('#stylePop').hidden=!$('#stylePop').hidden;
   else if(next==='shape')$('#stylePop').hidden=false;
-  setTool(next);$('#moreMenu').hidden=true;
+  setTool(next);$('#moreMenu').hidden=true;$('#sheetMenu').hidden=true;
 });
-$('#styleBtn').onclick=e=>{e.stopPropagation();$('#moreMenu').hidden=true;$('#stylePop').hidden=!$('#stylePop').hidden};
-$('#moreBtn').onclick=e=>{e.stopPropagation();$('#stylePop').hidden=true;$('#moreMenu').hidden=!$('#moreMenu').hidden};
+$('#styleBtn').onclick=e=>{
+  e.stopPropagation();$('#moreMenu').hidden=true;$('#sheetMenu').hidden=true;
+  $('#stylePop').hidden=!$('#stylePop').hidden;
+};
+$('#moreBtn').onclick=e=>{
+  e.stopPropagation();$('#stylePop').hidden=true;$('#sheetMenu').hidden=true;
+  $('#moreMenu').hidden=!$('#moreMenu').hidden;
+};
 
-for(const[c,n]of COLORS){
-  const b=document.createElement('button');b.type='button';b.className='sw';
-  b.style.background=c==='ink'?'var(--ink)':c;b.setAttribute('aria-label',n);b.title=n;b.setAttribute('aria-pressed',c===color);
-  b.onclick=()=>{
-    color=c;$('#activeDot').style.background=c==='ink'?'var(--ink)':c;
-    if(tool==='erase'||tool==='hand')setTool('pen');
-    $$('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  };
-  $('#colors').append(b);
+/* Colors & Custom Color Studio */
+function updateActiveColorUI(){
+  $('#activeDot').style.background=color==='ink'?'var(--ink)':color;
+  $$('.sw[data-col]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.col===color));
+  const isCustomSaved=lib.customColors.includes(color);
+  $('#delCustomColorBtn').hidden=!isCustomSaved;
 }
+
+function selectColor(c){
+  color=c;
+  updateActiveColorUI();
+  if(tool==='erase'||tool==='hand')setTool('pen');
+}
+
+function renderColors(){
+  const presetBox=$('#colors');presetBox.innerHTML='';
+  for(const[c,n]of COLORS){
+    const b=document.createElement('button');b.type='button';b.className='sw';b.dataset.col=c;
+    b.style.background=c==='ink'?'var(--ink)':c;
+    b.setAttribute('aria-label',n);b.title=n;
+    b.onclick=()=>selectColor(c);
+    presetBox.append(b);
+  }
+  const savedBox=$('#savedColors');savedBox.innerHTML='';
+  for(const hex of lib.customColors){
+    const b=document.createElement('button');b.type='button';b.className='sw';b.dataset.col=hex;
+    b.style.background=hex;b.title=hex.toUpperCase();b.setAttribute('aria-label',hex);
+    b.onclick=()=>selectColor(hex);
+    savedBox.append(b);
+  }
+  const addBtn=document.createElement('button');
+  addBtn.type='button';addBtn.className='sw-add';addBtn.title='ساخت رنگ دلخواه';addBtn.id='openCcBtn';
+  addBtn.setAttribute('aria-pressed',!$('#customColorPanel').hidden);
+  addBtn.innerHTML='<svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 5v14M5 12h14"/></svg>';
+  addBtn.onclick=()=>{
+    const panel=$('#customColorPanel');
+    panel.hidden=!panel.hidden;
+    addBtn.setAttribute('aria-pressed',!panel.hidden);
+    if(!panel.hidden){
+      const seed=color==='ink'?'#e85d04':(normHex(color)||'#e85d04');
+      setStudioFromHex(seed);
+    }
+  };
+  savedBox.append(addBtn);
+  updateActiveColorUI();
+}
+
+function updateStudioSliders(){
+  const h=+$('#ccH').value,s=+$('#ccS').value,l=+$('#ccL').value;
+  const hex=hslToHex(h,s,l);
+  $('#ccPreview').style.background=hex;
+  $('#ccNative').value=hex;
+  $('#ccHex').value=hex.toUpperCase();
+  $('#ccH').style.background='linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';
+  $('#ccS').style.background=`linear-gradient(90deg,${hslToHex(h,0,l)},${hslToHex(h,100,l)})`;
+  $('#ccL').style.background=`linear-gradient(90deg,#000,${hslToHex(h,s,50)},#fff)`;
+  return hex;
+}
+function setStudioFromHex(hex){
+  const n=normHex(hex);if(!n)return;
+  const[h,s,l]=hexToHsl(n);
+  $('#ccH').value=h;$('#ccS').value=s;$('#ccL').value=l;
+  updateStudioSliders();
+}
+['#ccH','#ccS','#ccL'].forEach(sel=>$(sel).addEventListener('input',updateStudioSliders));
+$('#ccNative').addEventListener('input',e=>setStudioFromHex(e.target.value));
+$('#ccHex').addEventListener('input',e=>{
+  const n=normHex(e.target.value);
+  if(n){
+    const[h,s,l]=hexToHsl(n);
+    $('#ccH').value=h;$('#ccS').value=s;$('#ccL').value=l;
+    $('#ccPreview').style.background=n;$('#ccNative').value=n;
+    $('#ccH').style.background='linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';
+    $('#ccS').style.background=`linear-gradient(90deg,${hslToHex(h,0,l)},${hslToHex(h,100,l)})`;
+    $('#ccL').style.background=`linear-gradient(90deg,#000,${hslToHex(h,s,50)},#fff)`;
+  }
+});
+$('#ccApplyBtn').onclick=()=>{
+  const n=normHex($('#ccHex').value)||updateStudioSliders();
+  selectColor(n);showToast('رنگ انتخاب شد');
+};
+$('#ccSaveBtn').onclick=()=>{
+  const n=normHex($('#ccHex').value)||updateStudioSliders();
+  if(!lib.customColors.includes(n)){
+    lib.customColors.push(n);save();
+    showToast('رنگ '+n.toUpperCase()+' ذخیره شد');
+  }else{
+    showToast('این رنگ قبلاً ذخیره شده');
+  }
+  selectColor(n);renderColors();
+};
+$('#delCustomColorBtn').onclick=()=>{
+  const idx=lib.customColors.indexOf(color);
+  if(idx<0)return;
+  lib.customColors.splice(idx,1);
+  color='ink';save();renderColors();
+  showToast('رنگ سفارشی حذف شد');
+};
+
+/* Sizes, Shapes, Paper */
 SIZES.forEach(([w,n],idx)=>{
   const b=document.createElement('button');b.type='button';b.title=n;b.setAttribute('aria-pressed',idx===size);
   const d=Math.round(4+idx*3.5);b.innerHTML=`<span class="size-dot" style="width:${d}px;height:${d}px"></span>`;
@@ -978,6 +1715,11 @@ $$('[data-shape]').forEach(b=>{
   b.setAttribute('aria-pressed',b.dataset.shape===shapeType);
   b.onclick=()=>{shapeType=b.dataset.shape;$$('[data-shape]').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 });
+$('#shapeFillBtn').onclick=e=>{
+  shapeFill=!shapeFill;
+  e.currentTarget.setAttribute('aria-pressed',shapeFill);
+  e.currentTarget.textContent=shapeFill?'توپر':'توخالی';
+};
 $$('[data-paper]').forEach(b=>{
   b.onclick=()=>{
     doc().paper=b.dataset.paper;
@@ -986,43 +1728,96 @@ $$('[data-paper]').forEach(b=>{
   };
 });
 
-/* Lock / Read-Only */
+/* Lock & Zen Mode */
 $('#lockBtn').onclick=()=>{
   locked=!locked;
   $('#lockLbl').textContent=locked?'باز کردن قفل نوشتن':'قفل نوشتن (فقط مشاهده)';
   setTool(tool);closePopovers();
   showToast(locked?'حالت فقط مشاهده فعال شد':'حالت ویرایش فعال شد');
 };
+function setZen(on){
+  zen=on;
+  $('#app').classList.toggle('zen',on);
+  $('#zenExit').hidden=!on;
+  if(on)closePopovers();
+}
+$('#zenBtn').onclick=()=>setZen(true);
+$('#zenExit').onclick=()=>setZen(false);
 
-/* Text Note Modal */
-function openTextModal(){$('#textInput').value='';$('#modalBack').hidden=false;setTimeout(()=>$('#textInput').focus(),40)}
-$('#textCancel').onclick=()=>{$('#modalBack').hidden=true;pendingTextPos=null};
+/* Text Note Modal (Create & In-place Edit) */
+$$('[data-tfs]').forEach(b=>{
+  b.onclick=()=>{
+    textFs=+b.dataset.tfs;
+    $$('[data-tfs]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  };
+});
+function openTextModal(existing){
+  if(existing){
+    $('#textModalTitle').textContent='ویرایش یادداشت متنی';
+    $('#textInput').value=existing.t||'';
+    textFs=existing.fs||21;
+    $('#textDeleteBtn').hidden=false;
+  }else{
+    $('#textModalTitle').textContent='افزودن یادداشت متنی';
+    $('#textInput').value='';
+    $('#textDeleteBtn').hidden=true;
+  }
+  $$('[data-tfs]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.tfs===textFs));
+  $('#modalBack').hidden=false;
+  setTimeout(()=>$('#textInput').focus(),40);
+}
+$('#textCancel').onclick=()=>{$('#modalBack').hidden=true;pendingTextPos=null;editingTextIdx=-1};
+$('#textDeleteBtn').onclick=()=>{
+  $('#modalBack').hidden=true;
+  if(editingTextIdx>=0){
+    const s=items()[editingTextIdx];
+    items().splice(editingTextIdx,1);
+    commit({del:[[editingTextIdx,s]]});
+    showToast('متن حذف شد');
+  }
+  editingTextIdx=-1;pendingTextPos=null;
+};
 $('#textSave').onclick=()=>{
   const txt=$('#textInput').value.trim();$('#modalBack').hidden=true;
-  if(txt&&pendingTextPos){const s={t:txt,x:pendingTextPos[0],y:pendingTextPos[1],c:color,fs:20};items().push(s);commit({add:s})}
-  pendingTextPos=null;
+  if(editingTextIdx>=0&&txt){
+    const before=items()[editingTextIdx];
+    const after={...before,t:txt,fs:textFs,c:color};
+    items()[editingTextIdx]=after;
+    commit({edit:true,idx:editingTextIdx,before,after});
+  }else if(txt&&pendingTextPos){
+    const s={t:txt,x:pendingTextPos[0],y:pendingTextPos[1],c:color,fs:textFs};
+    items().push(s);commit({add:s});
+  }
+  editingTextIdx=-1;pendingTextPos=null;
 };
 
-/* Undo / Redo / Zoom / Fit / Clear */
+/* Undo / Redo / Zoom / Fit / Reset / Clear */
 $('#undo').onclick=()=>stepHistory(undoStack,redoStack,true);
 $('#redo').onclick=()=>stepHistory(redoStack,undoStack,false);
 const mid=()=>[cv.clientWidth/2,cv.clientHeight/2];
 $('#zin').onclick=()=>zoomAt(1.25,mid());
 $('#zout').onclick=()=>zoomAt(0.8,mid());
 $('#zoomBadge').onclick=()=>zoomAt(1/view().k,mid());
+$('#resetViewBtn').onclick=()=>{sheet().view={x:0,y:0,k:1};closePopovers();save();draw()};
 
 function getBounds(list){
   let a=1/0,b=1/0,c=-1/0,d=-1/0;
-  const add=(x,y)=>{a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)};
+  const add=(x,y)=>{if(Number.isFinite(x)&&Number.isFinite(y)){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}};
   for(const s of list){
+    const r=(s.w||2)/2;
     if(s.t!=null){
-      const lines=String(s.t).split('\n'),fs=s.fs||20,wEst=Math.max(...lines.map(l=>l.length))*fs*0.65+40;
+      const lines=String(s.t).split('\n'),fs=s.fs||21,wEst=Math.max(...lines.map(l=>l.length))*fs*0.65+32;
       const isRtl=/[\u0600-\u06FF]/.test(s.t);
-      add(isRtl?s.x-wEst:s.x,s.y-fs-6);
-      add(isRtl?s.x+16:s.x+wEst,s.y+lines.length*fs*1.45);
-    }else if(s.sh){add(s.sh[0],s.sh[1]);add(s.sh[2],s.sh[3])}
-    else for(let i=0;i<s.p.length;i+=2)add(s.p[i],s.p[i+1]);
+      add(isRtl?s.x-wEst:s.x-6,s.y-fs-6);
+      add(isRtl?s.x+14:s.x+wEst,s.y+lines.length*fs*1.45);
+    }else if(s.sh){
+      add(s.sh[0]-r,s.sh[1]-r);add(s.sh[2]+r,s.sh[3]+r);
+      add(s.sh[0]+r,s.sh[1]+r);add(s.sh[2]-r,s.sh[3]-r);
+    }else if(s.p){
+      for(let i=0;i<s.p.length;i+=2){add(s.p[i]-r,s.p[i+1]-r);add(s.p[i]+r,s.p[i+1]+r)}
+    }
   }
+  if(!Number.isFinite(a))return[0,0,100,100];
   return[a,b,c,d];
 }
 $('#fit').onclick=()=>{
@@ -1030,7 +1825,7 @@ $('#fit').onclick=()=>{
   if(!list.length){sheet().view={x:0,y:0,k:1}}
   else{
     const[a,b,c,d]=getBounds(list),W=cv.clientWidth,H=cv.clientHeight;
-    const k=Math.max(.08,Math.min(1.5,(W-56)/(c-a||1),(H-200)/(d-b||1)));
+    const k=Math.max(.08,Math.min(1.5,(W-56)/(Math.max(10,c-a)),(H-200)/(Math.max(10,d-b))));
     sheet().view={k,x:W/2-(a+c)/2*k,y:H/2-(b+d)/2*k};
   }
   closePopovers();save();draw();
@@ -1043,21 +1838,23 @@ $('#clear').onclick=()=>{
   closePopovers();
 };
 
-/* Save & Export Center */
+/* Save, Share & Export Center */
 $('#exportModalBtn').onclick=()=>{
   closePopovers();
   $('#exportNameInp').value=doc().name;
   $('#exportModal').hidden=false;
 };
 $('#closeExportBtn').onclick=()=>$('#exportModal').hidden=true;
-
 $('#saveProfileBtn').onclick=()=>{
   const nm=$('#exportNameInp').value.trim();
   if(nm)doc().name=nm;
   syncDocUI();flush();
   $('#exportModal').hidden=true;
-  showToast('در حافظه برنامه ذخیره شد');
+  showToast('نام و سند ذخیره شد');
 };
+$$('[data-pngbg]').forEach(b=>{
+  b.onclick=()=>{pngBg=b.dataset.pngbg;$$('[data-pngbg]').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+});
 
 function downloadFallback(urlOrBlob,fname){
   const a=document.createElement('a');
@@ -1066,58 +1863,98 @@ function downloadFallback(urlOrBlob,fname){
     setTimeout(()=>URL.revokeObjectURL(u),4000);
   }else{a.href=urlOrBlob;a.download=fname;a.click()}
 }
+function safeFileName(ext){
+  const base=(doc().name||'charknevis').replace(/[^\w\u0600-\u06FF-]+/g,'_').slice(0,40)||'charknevis';
+  return base+'-'+Date.now()+'.'+ext;
+}
 
-/* Ultra-HD PNG Export (4x / up to 6144px) */
-$('#exPngBtn').onclick=()=>{
-  const list=items();
-  if(!list.length){showToast('صفحه خالی است');return}
-  const[a,b,c,d]=getBounds(list),pad=60;
+function renderPngWithMax(list,maxDim){
+  const[a,b,c,d]=getBounds(list),pad=56;
   const rawW=Math.max(240,c-a+pad*2),rawH=Math.max(240,d-b+pad*2);
   let scale=4;
   if(Math.max(rawW,rawH)<700)scale=Math.max(4,2400/Math.max(rawW,rawH));
-  if(Math.max(rawW,rawH)*scale>6144)scale=6144/Math.max(rawW,rawH);
+  if(Math.max(rawW,rawH)*scale>maxDim)scale=maxDim/Math.max(rawW,rawH);
   const W=Math.round(rawW*scale),H=Math.round(rawH*scale);
   const off=document.createElement('canvas');off.width=W;off.height=H;
   const oc=off.getContext('2d');
-  oc.fillStyle=css('--paper');oc.fillRect(0,0,W,H);
+  if(!oc)return null;
+  if(pngBg!=='transparent'){oc.fillStyle=css('--paper');oc.fillRect(0,0,W,H)}
   oc.scale(scale,scale);
-  drawPaper(oc,rawW,rawH,{x:pad-a,y:pad-b,k:1},doc().paper||'dots');
+  if(pngBg==='pattern')drawPaper(oc,rawW,rawH,{x:pad-a,y:pad-b,k:1},doc().paper||'dots');
   oc.translate(pad-a,pad-b);
   const ink=css('--ink');
   for(const s of list)drawItem(oc,s,ink);
   const url=off.toDataURL('image/png');
-  const fname='charknevis-'+Date.now()+'.png';
+  if(!url||url==='data:,')return null;
+  return{url,W,H};
+}
+function buildPngDataUrl(){
+  const list=items();
+  if(!list.length)return null;
+  for(const maxDim of [6144,4096,2400]){
+    try{const res=renderPngWithMax(list,maxDim);if(res)return res}catch(e){}
+  }
+  return null;
+}
+
+function exportPng(shareMode){
+  const res=buildPngDataUrl();
+  if(!res){showToast(items().length?'خطا در ساخت تصویر باکیفیت':'صفحه خالی است');return}
+  const fname=safeFileName('png');
   $('#exportModal').hidden=true;
+  if(shareMode&&window.AndroidBridge&&AndroidBridge.sharePng){
+    const ok=AndroidBridge.sharePng(res.url,fname);
+    const old=AndroidBridge.getSdkInt&&AndroidBridge.getSdkInt()<29;
+    if(!ok)showToast('اشتراک‌گذاری ناموفق بود');
+    else if(old)showToast('تصویر در حافظه برنامه ذخیره شد');
+    return;
+  }
   if(window.AndroidBridge&&AndroidBridge.savePng){
-    const ok=AndroidBridge.savePng(url,fname);
+    const ok=AndroidBridge.savePng(res.url,fname);
     showToast(ok?'تصویر باکیفیت در گالری (Pictures/Charknevis) ذخیره شد':'ذخیره تصویر ناموفق بود');
   }else{
-    downloadFallback(url,fname);
-    showToast('تصویر باکیفیت دانلود شد ('+W+'×'+H+')');
+    downloadFallback(res.url,fname);
+    showToast('تصویر دانلود شد ('+res.W+'×'+res.H+')');
   }
-};
+}
+$('#exPngBtn').onclick=()=>exportPng(false);
+$('#shPngBtn').onclick=()=>exportPng(true);
 
-/* Interactive Self-Contained HTML Export */
-$('#exHtmlBtn').onclick=()=>{
-  const payload={...doc(),theme:lib.theme};
+function buildInteractiveHtml(){
+  const payload={...doc(),theme:lib.theme,customColors:lib.customColors};
   const safeJson=JSON.stringify(payload).replace(/<\/script/gi,'<\\/script');
   const clone=document.documentElement.cloneNode(true);
   clone.querySelector('#embedded-doc').textContent=safeJson;
-  ['#sheetsBar','#colors','#sizes','#docsList'].forEach(sel=>{const el=clone.querySelector(sel);if(el)el.innerHTML=''});
-  ['#stylePop','#moreMenu','#mathPad','#modalBack','#docsModal','#exportModal','#toast'].forEach(sel=>{const el=clone.querySelector(sel);if(el)el.setAttribute('hidden','')});
-  const html='<!doctype html>\n'+clone.outerHTML;
-  const fname=(doc().name||'charknevis').replace(/[^\w\u0600-\u06FF-]+/g,'_')+'-editable.html';
+  ['#sheetsBar','#colors','#savedColors','#sizes','#docsList'].forEach(sel=>{const el=clone.querySelector(sel);if(el)el.innerHTML=''});
+  ['#stylePop','#moreMenu','#sheetMenu','#mathPad','#modalBack','#dialogModal','#docsModal','#exportModal','#toast','#customColorPanel','#zenExit'].forEach(sel=>{
+    const el=clone.querySelector(sel);if(el)el.setAttribute('hidden','');
+  });
+  const appEl=clone.querySelector('#app');if(appEl)appEl.classList.remove('zen');
+  return'<!doctype html>\n'+clone.outerHTML;
+}
+
+function exportHtml(shareMode){
+  const html=buildInteractiveHtml(),fname=safeFileName('html');
   $('#exportModal').hidden=true;
+  if(shareMode&&window.AndroidBridge&&AndroidBridge.shareTextFile){
+    const ok=AndroidBridge.shareTextFile(html,fname,'text/html');
+    const old=AndroidBridge.getSdkInt&&AndroidBridge.getSdkInt()<29;
+    if(!ok)showToast('اشتراک‌گذاری ناموفق بود');
+    else if(old)showToast('فایل HTML در حافظه برنامه ذخیره شد');
+    return;
+  }
   if(window.AndroidBridge&&AndroidBridge.saveTextFile){
     const ok=AndroidBridge.saveTextFile(html,fname,'text/html');
-    showToast(ok?'فایل HTML تعاملی در Downloads/Charknevis ذخیره شد':'ذخیره فایل HTML ناموفق بود');
+    showToast(ok?'فایل HTML تعاملی در Downloads/Charknevis ذخیره شد':'ذخیره HTML ناموفق بود');
   }else{
     downloadFallback(new Blob([html],{type:'text/html;charset=utf-8'}),fname);
     showToast('فایل HTML تعاملی دانلود شد');
   }
-};
+}
+$('#exHtmlBtn').onclick=()=>exportHtml(false);
+$('#shHtmlBtn').onclick=()=>exportHtml(true);
 
-/* Vector SVG Export */
+/* Vector SVG Export (FIXED dots, arrowheads, triangle, dashed line, fill) */
 $('#exSvgBtn').onclick=()=>{
   const list=items();
   if(!list.length){showToast('صفحه خالی است');return}
@@ -1125,27 +1962,46 @@ $('#exSvgBtn').onclick=()=>{
   const W=Math.ceil(c-a+pad*2),H=Math.ceil(d-b+pad*2);
   const ink=css('--ink'),bg=css('--paper');
   const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-  let body=`<rect width="100%" height="100%" fill="${bg}"/>`;
+  let body=`<rect x="${a-pad}" y="${b-pad}" width="${W}" height="${H}" fill="${bg}"/>`;
   for(const s of list){
-    const col=s.c==='ink'?ink:s.c,op=s.a?` opacity="${s.a}"`:'';
+    const col=s.c==='ink'?ink:s.c,op=s.a!=null&&s.a<1?` opacity="${s.a}"`:'';
     if(s.t!=null){
-      const fs=s.fs||20,isRtl=/[\u0600-\u06FF]/.test(s.t),anc=isRtl?'end':'start';
+      const fs=s.fs||21,isRtl=/[\u0600-\u06FF]/.test(s.t),anc=isRtl?'end':'start';
       String(s.t).split('\n').forEach((ln,i)=>{
-        body+=`<text x="${s.x}" y="${s.y+i*fs*1.45}" fill="${col}" font-size="${fs}" text-anchor="${anc}"${op}>${esc(ln)}</text>`;
+        body+=`<text x="${s.x}" y="${s.y+i*fs*1.45}" fill="${col}" font-size="${fs}" text-anchor="${anc}" font-family="Tahoma,sans-serif"${op}>${esc(ln)}</text>`;
       });
     }else if(s.sh){
       const[x1,y1,x2,y2]=s.sh;
-      if(s.k==='rect')body+=`<rect x="${Math.min(x1,x2)}" y="${Math.min(y1,y2)}" width="${Math.abs(x2-x1)}" height="${Math.abs(y2-y1)}" fill="none" stroke="${col}" stroke-width="${s.w}" stroke-linejoin="round"${op}/>`;
-      else if(s.k==='circle')body+=`<ellipse cx="${(x1+x2)/2}" cy="${(y1+y2)/2}" rx="${Math.abs(x2-x1)/2}" ry="${Math.abs(y2-y1)/2}" fill="none" stroke="${col}" stroke-width="${s.w}"${op}/>`;
-      else body+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${s.w}" stroke-linecap="round"${op}/>`;
+      const fillAttr=s.fill?` fill="${col}" fill-opacity="0.22"`:' fill="none"';
+      if(s.k==='rect'){
+        body+=`<rect x="${Math.min(x1,x2)}" y="${Math.min(y1,y2)}" width="${Math.abs(x2-x1)}" height="${Math.abs(y2-y1)}"${fillAttr} stroke="${col}" stroke-width="${s.w}" stroke-linejoin="round"${op}/>`;
+      }else if(s.k==='circle'){
+        body+=`<ellipse cx="${(x1+x2)/2}" cy="${(y1+y2)/2}" rx="${Math.max(1,Math.abs(x2-x1)/2)}" ry="${Math.max(1,Math.abs(y2-y1)/2)}"${fillAttr} stroke="${col}" stroke-width="${s.w}"${op}/>`;
+      }else if(s.k==='tri'){
+        const mx=(x1+x2)/2;
+        body+=`<polygon points="${mx},${y1} ${x2},${y2} ${x1},${y2}"${fillAttr} stroke="${col}" stroke-width="${s.w}" stroke-linejoin="round"${op}/>`;
+      }else{
+        const dash=s.k==='dash'?` stroke-dasharray="${s.w*3} ${s.w*2.6}"`:'';
+        body+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${s.w}" stroke-linecap="round"${dash}${op}/>`;
+        if(s.k==='arrow'){
+          const ang=Math.atan2(y2-y1,x2-x1),hl=Math.max(10,s.w*4);
+          const ax1=x2-hl*Math.cos(ang-0.45),ay1=y2-hl*Math.sin(ang-0.45);
+          const ax2=x2-hl*Math.cos(ang+0.45),ay2=y2-hl*Math.sin(ang+0.45);
+          body+=`<polyline points="${ax1},${ay1} ${x2},${y2} ${ax2},${ay2}" fill="none" stroke="${col}" stroke-width="${s.w}" stroke-linecap="round" stroke-linejoin="round"${op}/>`;
+        }
+      }
     }else if(s.p&&s.p.length>=2){
-      let dPath=`M${s.p[0]} ${s.p[1]}`;
-      for(let i=2;i<s.p.length;i+=2)dPath+=` L${s.p[i]} ${s.p[i+1]}`;
-      body+=`<path d="${dPath}" fill="none" stroke="${col}" stroke-width="${s.w}" stroke-linecap="round" stroke-linejoin="round"${op}/>`;
+      if(isDotStroke(s.p)){
+        body+=`<circle cx="${s.p[0]}" cy="${s.p[1]}" r="${Math.max(s.w/2,0.5)}" fill="${col}"${op}/>`;
+      }else{
+        let dPath=`M${s.p[0]} ${s.p[1]}`;
+        for(let i=2;i<s.p.length;i+=2)dPath+=` L${s.p[i]} ${s.p[i+1]}`;
+        body+=`<path d="${dPath}" fill="none" stroke="${col}" stroke-width="${s.w}" stroke-linecap="round" stroke-linejoin="round"${op}/>`;
+      }
     }
   }
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${a-pad} ${b-pad} ${W} ${H}">${body}</svg>`;
-  const fname='charknevis-'+Date.now()+'.svg';
+  const fname=safeFileName('svg');
   $('#exportModal').hidden=true;
   if(window.AndroidBridge&&AndroidBridge.saveTextFile){
     const ok=AndroidBridge.saveTextFile(svg,fname,'image/svg+xml');
@@ -1156,15 +2012,53 @@ $('#exSvgBtn').onclick=()=>{
   }
 };
 
-/* Smart Calculator */
+/* JSON Full Library Backup / Restore */
+$('#exportBackupBtn').onclick=()=>{
+  const json=JSON.stringify(lib,null,0),fname='charknevis-backup-'+Date.now()+'.json';
+  $('#exportModal').hidden=true;
+  if(window.AndroidBridge&&AndroidBridge.saveTextFile){
+    const ok=AndroidBridge.saveTextFile(json,fname,'application/json');
+    showToast(ok?'بکاپ JSON در Downloads/Charknevis ذخیره شد':'ذخیره بکاپ ناموفق بود');
+  }else{
+    downloadFallback(new Blob([json],{type:'application/json'}),fname);
+    showToast('فایل بکاپ دانلود شد');
+  }
+};
+$('#importBackupBtn').onclick=()=>$('#importBackupInp').click();
+$('#importBackupInp').onchange=e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const p=JSON.parse(rd.result);
+      if(p&&p.docs&&Object.keys(p.docs).length){
+        lib.docs={...lib.docs,...p.docs};
+        if(Array.isArray(p.customColors)){
+          for(const hex of p.customColors){const n=normHex(hex);if(n&&!lib.customColors.includes(n))lib.customColors.push(n)}
+        }
+        lib.activeDocId=p.activeDocId&&lib.docs[p.activeDocId]?p.activeDocId:Object.keys(lib.docs)[0];
+        undoStack=[];redoStack=[];
+        save();renderColors();syncDocUI();applyTheme();
+        $('#exportModal').hidden=true;
+        showToast('بکاپ با موفقیت بازیابی شد');
+      }else showToast('فایل بکاپ معتبر نیست');
+    }catch(err){showToast('خطا در خواندن فایل JSON')}
+  };
+  rd.readAsText(f);e.target.value='';
+};
+
+/* Smart Calculator (FIXED precedence: -2^2 = -4) */
 function calc(src){
-  const s=src.replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632)
-    .replace(/[×x]/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/٫/g,'.').replace(/[,٬\s]/g,'');
+  const s=String(src).replace(/^[=\s]+|[=\s]+$/g,'')
+    .replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632)
+    .replace(/[×x]/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/٫/g,'.').replace(/٪/g,'%').replace(/[,٬\s]/g,'');
+  if(!s)throw 0;
   let i=0;const eat=c=>s[i]===c&&++i;
   const F={sqrt:Math.sqrt,sin:v=>Math.sin(v*Math.PI/180),cos:v=>Math.cos(v*Math.PI/180),tan:v=>Math.tan(v*Math.PI/180),log:Math.log10,ln:Math.log,abs:Math.abs};
   function sum(){let v=prod();for(;;){if(eat('+'))v+=prod();else if(eat('-'))v-=prod();else return v}}
   function prod(){let v=unary();for(;;){if(eat('*'))v*=unary();else if(eat('/'))v/=unary();else if(s[i]==='('||/[a-zπ√]/.test(s[i]||''))v*=unary();else return v}}
-  function unary(){if(eat('-'))return-unary();if(eat('+'))return unary();const v=atom();return eat('^')?v**unary():v}
+  function unary(){if(eat('-'))return-unary();if(eat('+'))return unary();return pow()}
+  function pow(){const v=atom();return eat('^')?v**unary():v}
   function atom(){
     let v;const m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i)),f=/^(sqrt|sin|cos|tan|log|ln|abs)/.exec(s.slice(i));
     if(m){i+=m[0].length;v=+m[0]}
@@ -1180,12 +2074,27 @@ function calc(src){
   return String(+v.toPrecision(12));
 }
 const calcResult=()=>{try{return calc($('#expr').value)}catch(e){return null}};
-$('#expr').onfocus=()=>{$('#mathPad').hidden=false};
+$('#expr').onfocus=()=>{$('#mathPad').hidden=false;$('#moreMenu').hidden=true;$('#stylePop').hidden=true;$('#sheetMenu').hidden=true};
 $('#expr').oninput=()=>{const r=calcResult();$('#res').textContent=r===null?($('#expr').value?'…':''):'= '+r};
+$('#res').onclick=()=>{
+  const raw=$('#res').textContent.replace(/^=\s*/,'').trim();
+  if(!raw||raw==='…'||raw==='ناقص')return;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(raw).then(()=>showToast('جواب کپی شد: '+raw)).catch(()=>showToast(raw));
+  }else showToast(raw);
+};
 $$('#mathPad button').forEach(b=>{
   b.onmousedown=e=>e.preventDefault();
   b.onclick=()=>{
-    const inp=$('#expr'),ins=b.dataset.ins,st=inp.selectionStart??inp.value.length,en=inp.selectionEnd??inp.value.length;
+    const inp=$('#expr');
+    if(b.dataset.act==='clr'){inp.value='';inp.dispatchEvent(new Event('input'));inp.focus();return}
+    if(b.dataset.act==='bs'){
+      const st=inp.selectionStart??inp.value.length,en=inp.selectionEnd??inp.value.length;
+      if(st!==en){inp.value=inp.value.slice(0,st)+inp.value.slice(en);inp.setSelectionRange(st,st)}
+      else if(st>0){inp.value=inp.value.slice(0,st-1)+inp.value.slice(en);inp.setSelectionRange(st-1,st-1)}
+      inp.dispatchEvent(new Event('input'));inp.focus();return;
+    }
+    const ins=b.dataset.ins,st=inp.selectionStart??inp.value.length,en=inp.selectionEnd??inp.value.length;
     inp.value=inp.value.slice(0,st)+ins+inp.value.slice(en);
     inp.setSelectionRange(st+ins.length,st+ins.length);
     inp.focus();inp.dispatchEvent(new Event('input'));
@@ -1195,28 +2104,40 @@ let row=0;
 $('#calc').onsubmit=e=>{
   e.preventDefault();
   const r=calcResult();if(r===null){$('#res').textContent='ناقص';return}
-  const[x,y]=world([28,125+(row++%10)*36]);
+  const[x,y]=world([28,140+(row++%10)*36]);
   const s={t:$('#expr').value.trim()+' = '+r,x,y,c:color,mono:true,fs:22};
   items().push(s);commit({add:s});
   $('#expr').value='';$('#res').textContent='= '+r;$('#mathPad').hidden=true;
 };
 
-/* Keyboard & Android Back */
+/* Keyboard Shortcuts & Android Back */
 addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
-  if(e.code==='Space'){space=true;e.preventDefault()}
-  if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();e.shiftKey?$('#redo').click():$('#undo').click()}
+  if(e.code==='Space'){space=true;e.preventDefault();return}
+  if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();e.shiftKey?$('#redo').click():$('#undo').click();return}
+  if((e.ctrlKey||e.metaKey)&&e.code==='KeyS'){e.preventDefault();$('#exportModalBtn').click();return}
+  if(e.key==='p'||e.key==='P')setTool('pen');
+  else if(e.key==='h'||e.key==='H')setTool('mark');
+  else if(e.key==='s'||e.key==='S')setTool('shape');
+  else if(e.key==='t'||e.key==='T')setTool('text');
+  else if(e.key==='e'||e.key==='E')setTool('erase');
+  else if(e.key==='+'||e.key==='=')zoomAt(1.2,mid());
+  else if(e.key==='-')zoomAt(0.82,mid());
+  else if(e.key==='0')$('#resetViewBtn').click();
 });
 addEventListener('keyup',e=>{if(e.code==='Space')space=false});
 window.__handleAndroidBack=()=>{
+  if(!$('#dialogModal').hidden){$('#dialogModal').hidden=true;dialogCb=null;return true}
   if(!$('#exportModal').hidden){$('#exportModal').hidden=true;return true}
   if(!$('#docsModal').hidden){$('#docsModal').hidden=true;return true}
   if(!$('#modalBack').hidden){$('#modalBack').hidden=true;return true}
-  if(!$('#stylePop').hidden||!$('#moreMenu').hidden||!$('#mathPad').hidden){closePopovers();return true}
+  if(!$('#stylePop').hidden||!$('#moreMenu').hidden||!$('#mathPad').hidden||!$('#sheetMenu').hidden){closePopovers();return true}
+  if(zen){setZen(false);return true}
   return false;
 };
 
 new ResizeObserver(draw).observe(cv);
+renderColors();
 syncDocUI();
 applyTheme();
 </script>
